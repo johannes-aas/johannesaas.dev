@@ -72,7 +72,8 @@
 		if (v) onValueChange(v)
 	}}
 	class={cn(
-		'relative flex w-full overflow-hidden rounded-sm border border-border-subtle',
+		// +1px: concentric with the rounded-sm indicator inside the 1px border
+		'relative flex w-full overflow-hidden rounded-[calc(var(--radius-sm)+1px)] border border-border-subtle bg-inset',
 		className
 	)}
 	{...restProps}

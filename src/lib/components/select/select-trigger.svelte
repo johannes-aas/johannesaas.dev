@@ -9,7 +9,7 @@
 <Select.Trigger
 	bind:ref
 	class={cn(
-		'group inline-flex items-center justify-between gap-2 rounded-sm border border-border-subtle py-1 pr-2 pl-3 text-sm text-fg transition-colors duration-200 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary data-[state=open]:border-border-strong',
+		'group inline-flex items-center justify-between gap-2 rounded-sm border border-border-subtle bg-inset py-1 pr-2 pl-3 text-sm text-fg transition-colors duration-200 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary data-[state=open]:border-border-strong',
 		className
 	)}
 	{...restProps}

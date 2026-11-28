@@ -8,7 +8,7 @@
 <Dialog.Content
 	bind:ref
 	class={cn(
-		'z-50 outline-none data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in motion-reduce:animate-none',
+		'z-50 rounded-sm outline-none data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in motion-reduce:animate-none',
 		className
 	)}
 	{...restProps}
