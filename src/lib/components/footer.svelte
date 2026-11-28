@@ -48,9 +48,9 @@
 		>
 			<Logo />
 		</div>
-		<p class="relative font-mono text-sm tracking-widest text-fg-muted uppercase lg:text-base">
+		<h2 class="relative text-2xl font-normal text-fg-strong">
 			{m.about_get_in_touch()}
-		</p>
+		</h2>
 		<div
 			class="relative mt-auto text-base font-medium text-fg-strong min-[400px]:text-lg min-[830px]:text-2xl lg:text-4xl"
 		>

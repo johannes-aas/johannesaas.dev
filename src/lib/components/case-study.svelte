@@ -75,7 +75,7 @@
 	<!-- gap-px over a border-coloured background draws the cell dividers at every breakpoint -->
 	<div class="grid gap-px border-b border-border-subtle bg-border-subtle lg:grid-cols-3">
 		<div class="flex flex-col gap-8 bg-body p-8 md:p-10 lg:col-span-2">
-			<p class="max-w-xl text-lg text-fg-strong">{summary}</p>
+			<p class="max-w-xl text-fg">{summary}</p>
 			<div class="flex flex-wrap gap-2">
 				{#each technologies as tech (tech)}
 					<span class="rounded-sm border border-border bg-body px-2 py-1 text-sm text-fg-strong"
@@ -86,10 +86,12 @@
 			{@render actions(links, 'mt-auto')}
 		</div>
 		<dl class="grid grid-flow-col auto-rows-fr gap-px lg:grid-flow-row">
-			{#each facts as { label, value } (label)}
+			{#each facts as { label, value, numeric } (label)}
 				<div class="bg-body px-8 py-6 md:px-10">
 					<dt class="font-mono text-xs tracking-widest text-fg-muted uppercase">{label}</dt>
-					<dd class="mt-2 text-lg text-fg-strong">{value}</dd>
+					<dd class={['mt-2 text-lg text-fg-strong', numeric && 'font-mono tabular-nums']}>
+						{value}
+					</dd>
 				</div>
 			{/each}
 		</dl>
@@ -103,7 +105,7 @@
 		<section class="border-b border-border-subtle">
 			<div class="grid gap-3 px-8 pt-12 pb-8 md:grid-cols-2 md:gap-10 md:px-10 md:pt-16 md:pb-10">
 				<h2 class="text-3xl font-semibold md:text-4xl">{title}</h2>
-				<p class="max-w-md text-fg md:pt-2 md:text-lg">{text}</p>
+				<p class="max-w-md text-fg md:pt-2">{text}</p>
 			</div>
 			<div
 				class={[
@@ -124,7 +126,7 @@
 		<div>
 			<h2 class="text-4xl font-semibold md:text-5xl">{m.case_cta_title()}</h2>
 			{#if cta.note}
-				<p class="mt-4 max-w-md text-fg md:text-lg">{cta.note}</p>
+				<p class="mt-4 max-w-md text-fg">{cta.note}</p>
 			{/if}
 		</div>
 		{@render actions(links.filter((link) => !link.topOnly))}

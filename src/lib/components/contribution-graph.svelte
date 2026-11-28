@@ -263,19 +263,19 @@
 		<GridCard>
 			<div bind:clientWidth={width} class="relative">
 				<div
-					class="mb-8 flex flex-wrap items-start justify-between gap-x-6 gap-y-4 max-md:items-center max-md:gap-y-0 md:pointer-events-none md:absolute md:inset-x-0 md:top-0 md:z-10 md:mb-0 md:flex-nowrap"
+					class="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-4 max-md:items-center max-md:gap-y-0 md:pointer-events-none md:absolute md:inset-x-0 md:top-0 md:z-10 md:mb-0 md:flex-nowrap"
 				>
 					<!-- below md its lines join the row, so the GitHub link and the toggle share the last one -->
 					<div
 						bind:clientHeight={headingHeight}
-						class="min-w-0 max-md:contents md:pb-8 md:*:pointer-events-auto"
+						class="min-w-0 max-md:contents md:pb-6 md:*:pointer-events-auto"
 					>
 						<h2
-							class="text-2xl font-medium text-fg-strong max-md:basis-full max-sm:whitespace-pre-line md:text-3xl"
+							class="text-2xl font-normal text-fg-strong max-md:basis-full max-sm:whitespace-pre-line"
 						>
 							{total >= BUSY_TOTAL ? m.contributions_title_busy() : m.contributions_title()}
 						</h2>
-						<p class="mt-1 text-fg-muted max-md:basis-full md:text-lg">{summary}</p>
+						<p class="mt-1 text-fg-muted tabular-nums max-md:basis-full md:text-lg">{summary}</p>
 						<a
 							href="https://github.com/johannes-aas"
 							target="_blank"

@@ -16,7 +16,7 @@
 	summary={m.react_calendar_summary()}
 	facts={[
 		{ label: m.case_built_for(), value: m.react_calendar_built_for() },
-		{ label: m.case_year(), value: '2025' }
+		{ label: m.case_year(), value: '2025', numeric: true }
 	]}
 	technologies={['React', 'TypeScript', 'Tailwind CSS', 'Floating UI']}
 	cta={{ href: 'https://johannes-aas.github.io/react-calendar/', label: m.react_calendar_cta() }}

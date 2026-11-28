@@ -23,7 +23,10 @@
 <div
 	class="flex items-baseline-last justify-between gap-6 border-b border-border-subtle pr-6 sm:pr-10"
 >
-	<PageHeading level={2} class="border-b-0 px-6 pt-18 sm:px-10 md:pt-24">
+	<PageHeading
+		level={2}
+		class="border-b-0 px-6 pt-18 pb-4 text-2xl font-normal sm:px-10 md:pt-24 md:pb-6 md:text-2xl"
+	>
 		{m.selected_works_title()}
 	</PageHeading>
 	{@render seeAll('hidden md:inline-flex')}

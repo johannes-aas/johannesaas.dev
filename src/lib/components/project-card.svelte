@@ -61,8 +61,8 @@
 	<div
 		class="flex flex-1 flex-col px-4 min-[904px]:px-10 min-[904px]:pb-4 sm:max-md:px-10 sm:max-md:pb-4"
 	>
-		<h3 class="mb-3 text-3xl font-semibold text-fg md:text-4xl">{title}</h3>
-		<p class="mb-6 text-fg">{description}</p>
+		<h3 class="mb-3 text-3xl font-semibold text-fg-strong md:text-4xl">{title}</h3>
+		<p class="mb-6 text-fg-muted">{description}</p>
 
 		<div class="mt-auto flex flex-wrap items-center gap-4">
 			{#each links as { href, label } (href)}

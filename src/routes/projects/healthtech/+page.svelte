@@ -15,7 +15,7 @@
 	summary={m.healthtech_summary()}
 	facts={[
 		{ label: m.case_client(), value: 'Aker Solutions' },
-		{ label: m.case_year(), value: '2026' }
+		{ label: m.case_year(), value: '2026', numeric: true }
 	]}
 	technologies={[
 		'React',
