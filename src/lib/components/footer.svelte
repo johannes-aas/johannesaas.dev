@@ -39,7 +39,7 @@
 </script>
 
 <footer
-	class="relative -mx-px overflow-hidden border-x border-border-subtle bg-body [view-transition-name:site-footer]"
+	class="relative -mx-px overflow-hidden border-x border-border-subtle bg-body [view-transition-name:site-footer] in-[.theme-fade]:[view-transition-name:none]"
 >
 	<div class="relative flex flex-col items-start gap-2 p-7 md:min-h-96 md:p-10">
 		<div

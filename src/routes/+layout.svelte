@@ -173,15 +173,18 @@
 <div class="flex min-h-screen flex-col overflow-x-clip bg-body">
 	<div class="mx-auto flex w-full max-w-6xl flex-1 flex-col border-x border-border-subtle">
 		<div
-			class="sticky top-0 z-30 -mx-px border-x border-border-subtle bg-body [view-transition-name:site-header]"
+			class="sticky top-0 z-30 -mx-px border-x border-border-subtle bg-body [view-transition-name:site-header] in-[.theme-fade]:[view-transition-name:none]"
 		>
 			<GridLine />
 			<Header />
 			<GridLine />
 		</div>
-		<main bind:this={mainEl} class="relative isolate grow [view-transition-name:page-content]">
+		<main
+			bind:this={mainEl}
+			class="relative isolate grow [view-transition-name:page-content] in-[.theme-fade]:[view-transition-name:none]"
+		>
 			<div
-				class="pointer-events-none absolute inset-x-0 -top-px h-px bg-border-subtle [view-transition-name:wipe-line]"
+				class="pointer-events-none absolute inset-x-0 -top-px h-px bg-border-subtle [view-transition-name:wipe-line] in-[.theme-fade]:[view-transition-name:none]"
 				aria-hidden="true"
 			></div>
 			{#key page.url.pathname}
@@ -190,7 +193,9 @@
 				</div>
 			{/key}
 		</main>
-		<GridLine class="[view-transition-name:footer-divider]" />
+		<GridLine
+			class="[view-transition-name:footer-divider] in-[.theme-fade]:[view-transition-name:none]"
+		/>
 		<Footer />
 		<GridLine />
 	</div>

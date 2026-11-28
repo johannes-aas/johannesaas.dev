@@ -1,11 +1,12 @@
+import { prefersReducedMotion } from 'svelte/motion'
+import { refreshNativeCursor } from '$lib/pointer.js'
+
 // ordered lightest to darkest; keep in sync with the inline script in src/app.html
 export const themeIds = ['theme-1', 'theme-2', 'theme-3', 'theme-4', 'theme-5', 'theme-6']
 
-export const theme = $state({ index: 0 })
+export const theme = $state({ index: 0, fading: false })
 
-// the 600ms fade in theme.css, plus a little margin
-const FADE_MS = 700
-let fadeTimer
+let fade
 
 export function initTheme() {
 	const saved = themeIds.indexOf(localStorage.getItem('theme'))
@@ -21,21 +22,26 @@ export function setTheme(i) {
 	applyTheme(i)
 }
 
+/*
+	Cross-fade as a view transition (see src/styles/view-transitions.css). A switch mid-fade
+	swaps under the live new snapshot instead of restarting, so stepping through themes stays
+	one continuous fade rather than jumping. While `fading`, every click lands on <html>.
+*/
 function applyTheme(i, animate = true) {
 	theme.index = i
-	if (!animate) return swapTheme()
+	if (fade) return fade.updateCallbackDone.then(swapTheme)
+	if (!animate || !document.startViewTransition || prefersReducedMotion.current) return swapTheme()
 
 	const html = document.documentElement
-	// hold the old color-scheme until the fade ends: flipping it as the transitions start makes
-	// Chrome restart them every frame, so text crawls to grey and then snaps
-	html.style.colorScheme ||= getComputedStyle(html).colorScheme
-	html.classList.add('theme-transition')
-	swapTheme()
-	clearTimeout(fadeTimer)
-	fadeTimer = setTimeout(() => {
-		html.classList.remove('theme-transition')
-		html.style.removeProperty('color-scheme')
-	}, FADE_MS)
+	html.classList.add('theme-fade')
+	theme.fading = true
+	fade = document.startViewTransition(swapTheme)
+	fade.finished.finally(() => {
+		html.classList.remove('theme-fade')
+		theme.fading = false
+		fade = null
+		refreshNativeCursor()
+	})
 }
 
 function swapTheme() {

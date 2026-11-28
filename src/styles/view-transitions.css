@@ -6,6 +6,21 @@
 }
 
 /*
+	Theme switch (theme.svelte.js): the layout's named elements opt out with `in-[.theme-fade]:`,
+	so the page is one root snapshot and the new theme fades in over the frozen old one. Only the
+	cursor keeps its own group, so the dot stays live.
+*/
+.theme-fade::view-transition-new(root) {
+	animation: theme-fade-in 400ms ease both;
+}
+
+@keyframes theme-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/*
 	Page-nav wipe (+layout.svelte): --wipe-clip and --wipe-line are written per frame from JS
 	so the clip and the line always move together. --wipe-offset puts the old snapshot back
 	where it was on screen, since the navigation has already scrolled to the top.

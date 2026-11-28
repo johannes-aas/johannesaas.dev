@@ -76,7 +76,7 @@
 	}
 
 	function onWindowPointerDown(event) {
-		if (isMobile) return
+		if (isMobile || theme.fading) return
 		if (open && container && !container.contains(event.target)) setOpen(false)
 	}
 
@@ -124,6 +124,7 @@
 		<Dialog.Portal>
 			<DialogOverlay />
 			<DialogContent
+				onInteractOutside={(event) => theme.fading && event.preventDefault()}
 				class="fixed top-1/2 left-1/2 flex w-40 -translate-x-1/2 -translate-y-1/2 flex-col items-center border border-border-subtle bg-panel shadow-lg"
 			>
 				<DialogTitle class="sr-only">{m.theme_label()}</DialogTitle>
