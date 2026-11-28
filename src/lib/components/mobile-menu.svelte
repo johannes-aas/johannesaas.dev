@@ -1,23 +1,14 @@
 <script>
 	import { page } from '$app/state'
 	import { deLocalizeHref } from '$lib/paraglide/runtime'
-	import { mobileMenuOpen, menuNav } from '$lib/stores/panelState'
+	import { mobileMenuOpen } from '$lib/stores/panelState'
 
 	let { links } = $props()
 
 	let hasOpened = $state(false)
-	// the page-nav wipe erases the menu itself, so skip its own close animation
-	let leftViaNav = $state(false)
 
 	$effect.pre(() => {
-		if ($mobileMenuOpen) {
-			hasOpened = true
-			leftViaNav = false
-		}
-	})
-
-	$effect.pre(() => {
-		if ($menuNav) leftViaNav = true
+		if ($mobileMenuOpen) hasOpened = true
 	})
 
 	$effect(() => {
@@ -71,12 +62,7 @@
 	style:transform={vvOffsetTop ? `translateY(${vvOffsetTop}px)` : undefined}
 	class={[
 		'fixed inset-x-px top-[calc(--spacing(16)+2px)] bottom-0 z-20 flex flex-col justify-center bg-body px-6 pb-[calc(--spacing(16)+2px)] sm:hidden',
-		$mobileMenuOpen
-			? 'animate-menu-in'
-			: hasOpened && !leftViaNav
-				? 'animate-menu-out'
-				: 'invisible',
-		$menuNav && '[view-transition-name:page-content]'
+		$mobileMenuOpen ? 'animate-menu-in' : hasOpened ? 'animate-menu-out' : 'invisible'
 	]}
 >
 	{#key $mobileMenuOpen}

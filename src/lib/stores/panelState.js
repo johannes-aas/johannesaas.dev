@@ -5,7 +5,3 @@ import { writable } from 'svelte/store'
 export const openPanelCount = writable(0)
 
 export const mobileMenuOpen = writable(false)
-
-// true from a menu link click until the page-nav transition swaps the DOM,
-// so the menu can stand in for `main` as the old page-content snapshot
-export const menuNav = writable(false)

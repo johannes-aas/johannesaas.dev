@@ -45,7 +45,7 @@
 	z-index: 3;
 	width: var(--wipe-width, 100%);
 	height: 1px;
-	/* `translate`, not `transform`: the browser's own transform carries Android's URL-bar offset */
+	/* `translate`, not `transform`: the browser positions the group with its own transform */
 	translate: 0 var(--wipe-line, 0px);
 }
 

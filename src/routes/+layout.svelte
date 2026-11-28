@@ -7,13 +7,15 @@
 	import { dev } from '$app/environment'
 	import { injectAnalytics } from '@vercel/analytics/sveltekit'
 	import { onNavigate, afterNavigate } from '$app/navigation'
-	import { flushSync } from 'svelte'
+	import { fly } from 'svelte/transition'
+	import { cubicInOut } from 'svelte/easing'
+	import { prefersReducedMotion } from 'svelte/motion'
 	import Header from '$lib/components/header.svelte'
 	import Footer from '$lib/components/footer.svelte'
 	import GridLine from '$lib/components/grid-line.svelte'
 	import CustomCursor from '$lib/components/custom-cursor.svelte'
-	import { openPanelCount, mobileMenuOpen, menuNav } from '$lib/stores/panelState'
-	import { refreshNativeCursor } from '$lib/pointer.js'
+	import { openPanelCount, mobileMenuOpen } from '$lib/stores/panelState'
+	import { finePointer, refreshNativeCursor } from '$lib/pointer.js'
 
 	injectAnalytics({ mode: dev ? 'development' : 'production' })
 
@@ -36,6 +38,18 @@
 	const FADE_RISE = '-16px'
 
 	const easeInOutCubic = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
+
+	/*
+		Touch devices get no View Transition: snapshots glitch while the mobile URL bar resizes
+		the viewport. The new page's content just flies in (see markup), with no snapshot involved.
+		The {#key} remounts the page on every pathname change on all devices; on desktop the
+		duration is 0 and the wipe animates instead.
+	*/
+	const pageIntro = $derived({
+		y: FADE_RISE,
+		duration: finePointer.current || prefersReducedMotion.current ? 0 : FADE_DURATION,
+		easing: cubicInOut
+	})
 
 	afterNavigate(() => {
 		$mobileMenuOpen = false
@@ -62,51 +76,39 @@
 		})
 	}
 
-	// From the open mobile menu, the menu takes over `page-content` so the wipe erases it.
-	// The name must live on only one element at a time, hence the flushes.
+	/*
+		Leaving from the open menu skips the wipe; the menu's own close wipe reveals the new page.
+		Scrolling to the top happens first, hidden behind the menu, and waits for the URL bar to
+		settle: scrolling in the same frame as the page swap leaves phones short of the top.
+	*/
 	onNavigate(async (navigation) => {
-		if (
-			!document.startViewTransition ||
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches
-		) {
-			$mobileMenuOpen = false
-			return
-		}
-
-		const fromMenu = $mobileMenuOpen
-		if (fromMenu) {
-			$menuNav = true
-			flushSync()
+		if ($mobileMenuOpen) {
 			if (window.scrollY > 0) {
 				window.scrollTo(0, 0)
 				await viewportSettled()
 			}
+			$mobileMenuOpen = false
+			return
 		}
 
-		const wipeWidth = mainEl?.getBoundingClientRect().width ?? 0
-		const oldSource = fromMenu ? document.getElementById('mobile-menu') : mainEl
-		const oldRect = oldSource?.getBoundingClientRect()
+		if (!finePointer.current || !document.startViewTransition || prefersReducedMotion.current)
+			return
+
+		const oldRect = mainEl?.getBoundingClientRect()
 		const oldTop = oldRect?.top ?? 0
 		const oldHeight = oldRect?.height ?? 0
 
 		return new Promise((resolve) => {
 			const html = document.documentElement
-			html.style.setProperty('--wipe-width', `${wipeWidth}px`)
+			html.style.setProperty('--wipe-width', `${oldRect?.width ?? 0}px`)
 
 			let rafId
 			const transition = document.startViewTransition(async () => {
 				resolve()
 				await navigation.complete
-				if (fromMenu) {
-					$mobileMenuOpen = false
-					flushSync()
-					$menuNav = false
-					flushSync()
-				}
 			})
 			transition.finished.finally(() => {
 				cancelAnimationFrame(rafId)
-				$menuNav = false
 				html.style.removeProperty('--wipe-width')
 				html.style.removeProperty('--wipe-height')
 				html.style.removeProperty('--wipe-offset')
@@ -177,18 +179,16 @@
 			<Header />
 			<GridLine />
 		</div>
-		<main
-			bind:this={mainEl}
-			class={[
-				'relative grow',
-				$menuNav ? '[view-transition-name:none]' : '[view-transition-name:page-content]'
-			]}
-		>
+		<main bind:this={mainEl} class="relative isolate grow [view-transition-name:page-content]">
 			<div
 				class="pointer-events-none absolute inset-x-0 -top-px h-px bg-border-subtle [view-transition-name:wipe-line]"
 				aria-hidden="true"
 			></div>
-			{@render children?.()}
+			{#key page.url.pathname}
+				<div in:fly={pageIntro}>
+					{@render children?.()}
+				</div>
+			{/key}
 		</main>
 		<GridLine class="[view-transition-name:footer-divider]" />
 		<Footer />
