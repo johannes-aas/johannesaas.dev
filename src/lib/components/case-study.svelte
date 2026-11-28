@@ -134,7 +134,7 @@
 		<Button
 			href={localizeHref('/projects')}
 			class={[
-				'group flex justify-start p-8 text-sm text-fg-muted hover:bg-surface/50 hover:text-fg-strong md:p-10',
+				'group flex justify-start p-8 text-sm text-fg-muted hover:bg-body-hover hover:text-fg-strong md:p-10',
 				!next && 'sm:col-span-3'
 			]}
 		>
@@ -144,7 +144,7 @@
 		{#if next}
 			<Button
 				href={localizeHref(next.href)}
-				class="group flex justify-between gap-8 border-t border-border-subtle p-8 text-left hover:bg-surface/50 sm:col-span-2 sm:border-t-0 sm:border-l md:p-10"
+				class="group flex justify-between gap-8 border-t border-border-subtle p-8 text-left hover:bg-body-hover sm:col-span-2 sm:border-t-0 sm:border-l md:p-10"
 			>
 				<span>
 					<span class="block font-mono text-xs tracking-widest text-fg-muted uppercase">

@@ -6,7 +6,7 @@
 	--color-body: oklch(99% 0.003 90);
 	--color-panel: oklch(96% 0.003 90);
 	--color-inset: oklch(91.53% 0.0037 90.3);
-	--color-surface: oklch(94.8% 0.011 82);
+	--color-body-hover: oklch(95.85% 0.009 84);
 	--color-backdrop: oklch(15% 0.03 90 / 45%);
 	--color-fg-strong: oklch(21.5% 0.015 95);
 	--color-fg: oklch(36% 0.017 95);
@@ -63,7 +63,7 @@
 	--color-body: oklch(95.06% 0.0204 298.19);
 	--color-panel: oklch(97.4% 0.003 298);
 	--color-inset: oklch(93.17% 0.0061 297.8);
-	--color-surface: oklch(91.09% 0.0358 297.99);
+	--color-body-hover: oklch(92.08% 0.032 298.04);
 	--color-backdrop: oklch(15% 0.03 298.19 / 45%);
 	--color-fg-strong: oklch(26.84% 0.0552 294.67);
 	--color-fg: oklch(36.12% 0.0652 295.04);
@@ -84,7 +84,7 @@
 	--color-body: oklch(90.32% 0.0249 257.65);
 	--color-panel: oklch(96.2% 0.004 258);
 	--color-inset: oklch(91.94% 0.0067 258.16);
-	--color-surface: oklch(94.5% 0.018 258.9);
+	--color-body-hover: oklch(93.46% 0.0197 258.59);
 	--color-backdrop: oklch(15% 0.03 257.65 / 45%);
 	--color-fg-strong: oklch(25.27% 0.0497 260.63);
 	--color-fg: oklch(37.15% 0.0601 261.43);
@@ -106,7 +106,7 @@
 	--color-body: oklch(26.85% 0.0366 222.63);
 	--color-panel: oklch(28.5% 0.024 222);
 	--color-inset: oklch(32.64% 0.0233 221.28);
-	--color-surface: oklch(29.5% 0.0445 221.5);
+	--color-body-hover: oklch(28.84% 0.0425 221.78);
 	--color-backdrop: oklch(8% 0.03 222.63 / 45%);
 	--color-fg-strong: oklch(97.5% 0.012 210.04);
 	--color-fg: oklch(88.2% 0.0412 211.86);
@@ -128,7 +128,7 @@
 	--color-body: oklch(23.721% 0.02168 170.185);
 	--color-panel: oklch(22.39% 0.00358 165.108);
 	--color-inset: oklch(26.87% 0.0041 165.1);
-	--color-surface: oklch(27.8% 0.038 172.71);
+	--color-body-hover: oklch(26.78% 0.0339 172.08);
 	--color-backdrop: oklch(8% 0.03 170.185 / 45%);
 	--color-fg-strong: oklch(97% 0.013 164.97);
 	--color-fg: oklch(85.17% 0.034 166.6);
@@ -150,7 +150,7 @@
 	--color-body: oklch(19% 0.008 154.14);
 	--color-panel: oklch(31% 0.001 165);
 	--color-inset: oklch(34.96% 0.0121 164.35);
-	--color-surface: oklch(23.5% 0.016 154.22);
+	--color-body-hover: oklch(22.38% 0.014 154.2);
 	--color-backdrop: oklch(5% 0.03 154.14 / 45%);
 	--color-fg-strong: oklch(97% 0.013 154.13);
 	--color-fg: oklch(84.36% 0.018 154.36);

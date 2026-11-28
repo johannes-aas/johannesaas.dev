@@ -45,10 +45,7 @@
 
 <!-- isolate + -z-10 keep the masked (and zooming) image behind the text that overlaps its faded end -->
 <!-- cards are under 452px wide between md and 904px; above that GridCard's md:p-10 applies -->
-<GridCard
-	interactive={Boolean(caseStudyUrl)}
-	class="group isolate flex flex-col px-6 py-10 sm:max-md:px-10 md:max-[904px]:px-6"
->
+<GridCard class="group isolate flex flex-col px-6 py-10 sm:max-md:px-10 md:max-[904px]:px-6">
 	<div
 		style:--image-position={imagePosition}
 		class="relative -z-10 -mb-8 aspect-2/1 overflow-hidden rounded-sm border border-border-subtle mask-b-from-40% md:-mb-10"

@@ -66,7 +66,7 @@
 					variant="cell"
 					onclick={copyEmail}
 					aria-label={m.hero_copy_email()}
-					class="relative size-10 shrink-0 rounded-sm bg-surface sm:size-12"
+					class="relative size-10 shrink-0 rounded-sm bg-body-hover sm:size-12"
 				>
 					<Copy
 						class={[
