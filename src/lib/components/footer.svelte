@@ -16,7 +16,7 @@
 		{ href: localizeHref('/about'), label: m.nav_about() },
 		{ href: localizeHref('/projects'), label: m.nav_projects() },
 		{ href: localizeHref('/blog'), label: m.nav_blog() },
-		{ href: localizeHref('/colors'), label: m.nav_colors() }
+		{ href: localizeHref('/design'), label: m.nav_design() }
 	]
 
 	const currentPath = $derived(deLocalizeHref(page.url.pathname))
