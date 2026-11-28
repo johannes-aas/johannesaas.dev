@@ -15,6 +15,16 @@
 	let copied = $state(false)
 	let variant = $state('default') // 'default' | 'hover' | 'link' | 'copy' | 'read'
 
+	const content = $derived(copied ? 'copied' : variant)
+	const labelled = $derived(['link', 'copy', 'read', 'copied'].includes(content))
+
+	// base.css hides Safari's native cursor only while this is set
+	$effect(() => {
+		const html = document.documentElement
+		html.classList.toggle('cursor-label', labelled)
+		return () => html.classList.remove('cursor-label')
+	})
+
 	const INTERACTIVE_SELECTOR =
 		'a[href], button, input, select, textarea, [role="button"], .cursor-hover'
 	const LINK_SELECTOR = 'a[href]'
@@ -109,7 +119,6 @@
 </script>
 
 {#if finePointer.current}
-	{@const content = copied ? 'copied' : variant}
 	{@const sizeClass =
 		content === 'copied'
 			? 'h-9 w-24'
@@ -131,7 +140,8 @@
 				'absolute top-0 left-0 flex items-center justify-center overflow-hidden rounded-full text-sm font-semibold tracking-widest text-cursor-fg transition-[width,height,opacity,background-color] duration-200 ease-out',
 				sizeClass,
 				bgClass,
-				!visible && 'opacity-0'
+				!visible && 'opacity-0',
+				!labelled && 'in-[.safari]:opacity-0'
 			]}
 			style:transform={`translate(${renderX}px, ${renderY}px) translate(-50%, -50%)`}
 		>

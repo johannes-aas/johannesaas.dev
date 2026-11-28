@@ -13,6 +13,7 @@
 	import GridLine from '$lib/components/grid-line.svelte'
 	import CustomCursor from '$lib/components/custom-cursor.svelte'
 	import { openPanelCount, mobileMenuOpen, menuNav } from '$lib/stores/panelState'
+	import { refreshNativeCursor } from '$lib/pointer.js'
 
 	injectAnalytics({ mode: dev ? 'development' : 'production' })
 
@@ -111,6 +112,7 @@
 				html.style.removeProperty('--wipe-offset')
 				html.style.removeProperty('--wipe-clip')
 				html.style.removeProperty('--wipe-line')
+				refreshNativeCursor()
 			})
 			transition.ready
 				.then(() => {

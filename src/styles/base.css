@@ -19,8 +19,14 @@
 	}
 }
 
-/* the custom cursor replaces the native one wherever there is a real pointer */
-* {
+/*
+	The custom cursor replaces the native one wherever there is a real pointer. Safari only
+	refreshes the native cursor when the mouse moves, so it would get stuck after scrolls and page
+	transitions. There the native cursor stays, and is hidden only while the custom one shows a label
+	(link, copy, read, copied); the plain dot and the hover ring don't show on Safari.
+*/
+:root:is(:not(.safari), .cursor-label),
+:root:is(:not(.safari), .cursor-label) * {
 	@variant fine-pointer {
 		cursor: none !important;
 	}

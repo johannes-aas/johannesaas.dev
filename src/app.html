@@ -28,6 +28,8 @@
 							: ids[0]
 					const html = document.documentElement
 					html.classList.add(id)
+					if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent))
+						html.classList.add('safari')
 					if (sessionStorage.getItem('skip-intro')) html.classList.add('skip-intro')
 					const bg = getComputedStyle(html).getPropertyValue('--color-body').trim()
 					if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg)
