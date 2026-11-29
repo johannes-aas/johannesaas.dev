@@ -104,8 +104,8 @@
 	{#each sections as { title, text, images } (title)}
 		<section class="border-b border-border-subtle">
 			<div class="grid gap-3 px-8 pt-12 pb-8 md:grid-cols-2 md:gap-10 md:px-10 md:pt-16 md:pb-10">
-				<h2 class="text-3xl font-semibold md:text-4xl">{title}</h2>
-				<p class="max-w-md text-fg md:pt-2">{text}</p>
+				<h2 class="text-2xl font-normal">{title}</h2>
+				<p class="max-w-md text-fg md:pt-1">{text}</p>
 			</div>
 			<div
 				class={[
