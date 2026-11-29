@@ -402,7 +402,7 @@
 	<div
 		class={[
 			'relative mx-auto transition-transform duration-500 ease-in-out motion-reduce:transition-none',
-			settingsOpen && '-translate-x-16'
+			settingsOpen && 'z-10 -translate-x-32'
 		]}
 		ontransitionend={(e) => e.target === e.currentTarget && handleScroll()}
 	>
@@ -453,7 +453,10 @@
 	</div>
 	<GridLine class="mt-8 lg:hidden" />
 	<div
-		class="mx-auto mt-8 flex w-(--hero-w) items-center gap-4 px-6 md:px-10 lg:absolute lg:bottom-6 lg:left-10 lg:z-10 lg:mx-0 lg:mt-0 lg:w-auto lg:flex-col lg:items-start lg:gap-3 lg:px-0 landscape:w-(--hero-w-landscape) lg:landscape:w-auto"
+		class={[
+			'mx-auto mt-8 flex w-(--hero-w) items-center gap-4 px-6 transition-opacity duration-500 ease-in-out motion-reduce:transition-none md:px-10 lg:absolute lg:bottom-6 lg:left-10 lg:mx-0 lg:mt-0 lg:w-auto lg:flex-col lg:items-start lg:gap-3 lg:px-0 landscape:w-(--hero-w-landscape) lg:landscape:w-auto',
+			settingsOpen ? 'lg:pointer-events-none lg:opacity-15' : 'lg:z-10'
+		]}
 	>
 		<TintedImage
 			src="/images/johannes-avatar.jpg"
@@ -484,7 +487,10 @@
 	</div>
 	<!-- 2-column grid from lg with the top-left cell empty; column 2 / row 2 overlap by 1px so borders don't double -->
 	<div
-		class="mx-auto mt-6 flex w-(--hero-w) px-6 md:px-10 lg:absolute lg:right-0 lg:bottom-0 lg:z-20 lg:mx-0 lg:mt-0 lg:-mr-px lg:-mb-px lg:grid lg:w-auto lg:grid-cols-[repeat(2,auto)] lg:px-0 landscape:w-(--hero-w-landscape) lg:landscape:w-auto"
+		class={[
+			'mx-auto mt-6 flex w-(--hero-w) px-6 transition-opacity duration-500 ease-in-out motion-reduce:transition-none md:px-10 lg:absolute lg:right-0 lg:bottom-0 lg:mx-0 lg:mt-0 lg:-mr-px lg:-mb-px lg:grid lg:w-auto lg:grid-cols-[repeat(2,auto)] lg:px-0 landscape:w-(--hero-w-landscape) lg:landscape:w-auto',
+			settingsOpen ? 'lg:pointer-events-none lg:opacity-15' : 'lg:z-20'
+		]}
 	>
 		<Button
 			variant="cell"
@@ -516,7 +522,10 @@
 		</Button>
 	</div>
 	<div
-		class="mx-auto mt-4 flex w-(--hero-w) items-center gap-2 px-6 text-xs tracking-wider text-fg-muted uppercase tabular-nums md:px-10 lg:absolute lg:top-4 lg:left-10 lg:z-20 lg:mx-0 lg:mt-0 lg:w-auto lg:px-0 landscape:w-(--hero-w-landscape) lg:landscape:w-auto"
+		class={[
+			'mx-auto mt-4 flex w-(--hero-w) items-center gap-2 px-6 text-xs tracking-wider text-fg-muted uppercase tabular-nums transition-opacity duration-500 ease-in-out motion-reduce:transition-none md:px-10 lg:absolute lg:top-4 lg:left-10 lg:mx-0 lg:mt-0 lg:w-auto lg:px-0 landscape:w-(--hero-w-landscape) lg:landscape:w-auto',
+			settingsOpen ? 'lg:pointer-events-none lg:opacity-15' : 'lg:z-20'
+		]}
 		aria-label={m.hero_local_time()}
 	>
 		<span>{m.hero_country()}</span>
