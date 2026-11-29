@@ -49,7 +49,7 @@
 		const n = steps <= 12 ? steps : 8
 		const out = []
 		for (let i = 1; i < n; i++) out.push((i / n) * 100)
-		return out
+		return bipolar ? out.filter((t) => Math.abs(t - pct(0)) > 0.01) : out
 	}
 
 	function updateDragPercent(clientX) {
@@ -102,7 +102,7 @@
 	]}
 >
 	{#each ticks() as left (left)}
-		<div class="absolute inset-y-2 w-px bg-border" style:left="{left}%"></div>
+		<div class="absolute inset-y-2.5 w-px bg-border" style:left="{left}%"></div>
 	{/each}
 	<div
 		class={[
@@ -113,9 +113,6 @@
 		style:left="{fill.left}%"
 		style:width="{fill.width}%"
 	></div>
-	{#if bipolar}
-		<div class="absolute inset-y-0 w-px bg-border-strong" style:left="{pct(0)}%"></div>
-	{/if}
 	<SliderPrimitive.Thumb
 		index={0}
 		{disabled}
@@ -134,7 +131,7 @@
 		style:clip-path="inset(0 {100 - fill.left - fill.width}% 0 {fill.left}%)"
 	>
 		{#each ticks() as left (left)}
-			<div class="absolute inset-y-2 w-px bg-primary-fg/40" style:left="{left}%"></div>
+			<div class="absolute inset-y-2.5 w-px bg-primary-fg/30" style:left="{left}%"></div>
 		{/each}
 		<span class="relative">{label}</span>
 		<span class="relative font-mono tabular-nums">{formatted}</span>
