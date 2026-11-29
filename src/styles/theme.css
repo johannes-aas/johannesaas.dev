@@ -58,7 +58,6 @@
 	--theme-6-swatch-mark: oklch(62% 0.14 152);
 }
 
-/* Theme 2: Wisteria */
 .theme-2 {
 	--color-body: oklch(95.06% 0.0204 298.19);
 	--color-panel: oklch(97.4% 0.003 298);
@@ -79,7 +78,6 @@
 	--color-cursor-fg: oklch(95.06% 0.0204 298.19);
 }
 
-/* Theme 3: Skyline */
 .theme-3 {
 	--color-body: oklch(90.32% 0.0249 257.65);
 	--color-panel: oklch(96.2% 0.004 258);
@@ -100,7 +98,6 @@
 	--color-cursor-fg: oklch(90.32% 0.0249 257.65);
 }
 
-/* Theme 4: Tidepool (dark themes lighten borders so surfaces still read as raised) */
 .theme-4 {
 	color-scheme: dark;
 	--color-body: oklch(26.85% 0.0366 222.63);
@@ -122,7 +119,6 @@
 	--color-cursor-fg: oklch(26.85% 0.0366 222.63);
 }
 
-/* Theme 5: Thicket */
 .theme-5 {
 	color-scheme: dark;
 	--color-body: oklch(23.721% 0.02168 170.185);
@@ -144,11 +140,10 @@
 	--color-cursor-fg: oklch(23.721% 0.02168 170.185);
 }
 
-/* Theme 6: Nocturne */
 .theme-6 {
 	color-scheme: dark;
-	--color-body: oklch(19% 0.008 154.14);
-	--color-panel: oklch(31% 0.001 165);
+	--color-body: oklch(20% 0.008 154.14);
+	--color-panel: oklch(29.5% 0.001 165);
 	--color-inset: oklch(34.96% 0.0121 164.35);
 	--color-body-hover: oklch(22.38% 0.014 154.2);
 	--color-backdrop: oklch(5% 0.03 154.14 / 45%);
