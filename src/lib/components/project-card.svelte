@@ -77,12 +77,13 @@
 			{/each}
 			{#if caseStudyUrl}
 				<!-- after:inset-0 stretches this link over the whole card; the external links sit above it -->
+				<!-- active:scale-none: any scale makes the link the containing block, shrinking the overlay mid-click -->
 				<Button
 					variant="primary"
 					href={resolve(localizeHref(caseStudyUrl))}
 					data-cursor="read"
 					aria-label="{m.project_read_more()}: {title}"
-					class="ml-auto after:absolute after:inset-0"
+					class="ml-auto after:absolute after:inset-0 active:scale-none"
 				>
 					{m.project_read_more()}
 					<ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
