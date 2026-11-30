@@ -11,7 +11,7 @@
 	}
 
 	body {
-		@apply min-h-dvh bg-body text-fg-strong;
+		@apply min-h-dvh bg-body text-fg-strong antialiased;
 	}
 
 	h1 {
