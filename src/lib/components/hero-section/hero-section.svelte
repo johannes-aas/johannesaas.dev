@@ -471,7 +471,10 @@
 			<h3 class="text-xl leading-6 text-primary-text">{m.hero_tagline()}</h3>
 		</div>
 	</div>
-	<div class="absolute top-0 right-0 z-20 -mt-px -mr-px hidden md:flex md:flex-col">
+	<!-- 29rem is room for the open panel, which the section below would otherwise cover on short screens -->
+	<div
+		class="absolute top-[clamp(0px,100%-29rem,16%)] right-0 z-20 -mt-px -mr-px hidden md:flex md:flex-col"
+	>
 		<LogoSettings bind:open={settingsOpen} />
 		{#if settingsModified && !settingsOpen}
 			<Button

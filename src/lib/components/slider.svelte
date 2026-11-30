@@ -97,7 +97,7 @@
 	onpointercancel={endDrag}
 	class={[
 		// +1px: concentric with the rounded-sm fill inside the 1px border
-		'relative flex h-8 touch-none items-center justify-between overflow-hidden rounded-[calc(var(--radius-sm)+1px)] border border-border-subtle bg-inset px-3 transition-opacity duration-200 select-none',
+		'relative flex h-8 touch-none items-center justify-between overflow-hidden rounded-[calc(var(--radius-sm)+1px)] border border-border-subtle bg-inset px-3 font-medium transition-opacity duration-200 select-none',
 		disabled && 'opacity-40'
 	]}
 >
