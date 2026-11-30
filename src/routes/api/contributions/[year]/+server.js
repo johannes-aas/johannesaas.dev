@@ -4,20 +4,27 @@ import { getContributions } from '$lib/server/github.js'
 
 // GitHub launched in 2008
 const FIRST_YEAR = 2008
+const LAST_YEAR = 'last'
+
+const HOUR = 60 * 60
+const DAY = HOUR * 24
 
 export async function GET({ params, fetch, setHeaders }) {
+	const last = params.year === LAST_YEAR
 	const year = Number(params.year)
 	const thisYear = getYear(new Date())
-	if (!Number.isInteger(year) || year < FIRST_YEAR || year > thisYear) error(404)
+	if (!last && (!Number.isInteger(year) || year < FIRST_YEAR || year > thisYear)) error(404)
 
-	const contributions = await getContributions(fetch, year)
+	const contributions = await getContributions(fetch, last ? undefined : year)
 	if (!contributions) error(502)
 
-	// a finished year doesn't change, so it can be cached for much longer than this one
-	const maxAge = year === thisYear ? 60 * 60 * 24 : 60 * 60 * 24 * 30
-	setHeaders({
-		'cache-control': `public, max-age=3600, s-maxage=${maxAge}, stale-while-revalidate=${60 * 60 * 24 * 7}`
-	})
+	// a finished year doesn't change; the latest ones are never served stale, as the page shows a
+	// placeholder while they load
+	const cdn =
+		last || year === thisYear
+			? `s-maxage=${HOUR}`
+			: `s-maxage=${DAY * 30}, stale-while-revalidate=${DAY * 7}`
+	setHeaders({ 'cache-control': `public, max-age=${HOUR}, ${cdn}` })
 
 	return json(contributions)
 }

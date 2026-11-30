@@ -1,8 +1,17 @@
+<script module>
+	const LAST_YEAR = 'last'
+
+	// kept between page visits; only ever filled in the browser
+	let loaded = $state.raw({})
+</script>
+
 <script>
+	import { onMount } from 'svelte'
 	import { isSameMonth, parseISO } from 'date-fns'
 	import { Tween, prefersReducedMotion } from 'svelte/motion'
 	import { cubicInOut, cubicOut } from 'svelte/easing'
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right'
+	import Button from '$lib/components/button.svelte'
 	import GridCard from '$lib/components/grid-card.svelte'
 	import { GithubIcon } from '$lib/components/icons'
 	import { ToggleGroupItem, ToggleGroupRoot } from '$lib/components/toggle-group'
@@ -24,12 +33,21 @@
 	import { formatDateLong, formatMonthShort, weekdayShort } from '$lib/date.js'
 	import { GAP, WEEKDAY_ROOM, boxAt, cameraAt, faces, project } from '$lib/contribution-graph.js'
 
-	// weeks: Sunday-first arrays of 7 days ({ date, count, level } or null), oldest first
-	let { total, weeks, years = [] } = $props()
+	// the size of the last year, so nothing moves when it loads; the dates only serve as keys
+	const PLACEHOLDER = {
+		total: 0,
+		weeks: Array.from({ length: 53 }, (_, x) =>
+			Array.from({ length: 7 }, (_, y) => ({ date: `${x}-${y}`, count: 0, level: 0 }))
+		)
+	}
+	const PLACEHOLDER_TEXT =
+		'block max-w-full scale-y-75 rounded-xs bg-fg/8 text-transparent select-none motion-safe:animate-pulse'
+
+	const LOAD_TIMEOUT_MS = 10_000
 
 	// mixed into the page colour rather than see-through, since 3D blocks overlap
 	const LEVELS = [
-		'[--block:color-mix(in_oklab,var(--color-fg)_8%,var(--color-body))]',
+		'[--block:var(--empty)]',
 		'[--block:color-mix(in_oklab,var(--color-primary)_35%,var(--color-body))]',
 		'[--block:color-mix(in_oklab,var(--color-primary)_65%,var(--color-body))]',
 		'[--block:var(--color-primary)]',
@@ -54,8 +72,6 @@
 
 	const TOGGLE_GAP_PX = 16
 
-	const LAST_YEAR = 'last'
-
 	const clamp = (value) => Math.min(Math.max(value, 0), 1)
 
 	let view = $state('2d')
@@ -76,27 +92,57 @@
 	}
 
 	// other years are fetched when picked; the one on screen stays until the picked one has loaded
-	let loaded = $state.raw({})
 	let picked = $state(LAST_YEAR)
 	let year = $state(LAST_YEAR)
-	const contributions = $derived(year === LAST_YEAR ? { total, weeks } : loaded[year])
+	const latest = $derived(loaded[LAST_YEAR])
+	const contributions = $derived(loaded[year] ?? PLACEHOLDER)
+
+	let failed = $state(false)
+	const loading = $derived(!latest && !failed)
+
+	// only when the placeholder was on screen first, not when coming back to the page
+	let reveal = $state(false)
+
 	const yearOptions = $derived([
 		{ value: LAST_YEAR, label: m.contributions_last_year() },
-		...years.map((option) => ({ value: String(option), label: String(option) }))
+		...(latest?.years ?? []).map((option) => ({ value: String(option), label: String(option) }))
 	])
-	const summary = $derived(
-		year === LAST_YEAR
-			? m.contributions_summary({ count: contributions.total })
-			: m.contributions_summary_year({ count: contributions.total, year })
-	)
+	const summary = $derived.by(() => {
+		if (loading) return m.contributions_loading()
+		if (!latest) return m.contributions_failed()
+		if (year === LAST_YEAR) return m.contributions_summary({ count: contributions.total })
+		return m.contributions_summary_year({ count: contributions.total, year })
+	})
+
+	async function load(value) {
+		const response = await fetch(`/api/contributions/${value}`, {
+			signal: AbortSignal.timeout(LOAD_TIMEOUT_MS)
+		})
+		if (!response.ok) throw new Error(`HTTP ${response.status}`)
+		const result = await response.json()
+		loaded = { ...loaded, [value]: result }
+	}
+
+	async function loadLatest() {
+		failed = false
+		reveal = true
+		try {
+			await load(LAST_YEAR)
+		} catch (error) {
+			console.error('Failed to load the contributions:', error)
+			failed = true
+		}
+	}
+
+	onMount(() => {
+		if (!latest) loadLatest()
+	})
 
 	async function pickYear(value) {
 		picked = value
 		if (value === LAST_YEAR || loaded[value]) return showYear(value)
 		try {
-			const response = await fetch(`/api/contributions/${value}`)
-			if (!response.ok) throw new Error(`HTTP ${response.status}`)
-			loaded = { ...loaded, [value]: await response.json() }
+			await load(value)
 			if (picked === value) showYear(value)
 		} catch (error) {
 			console.error(`Failed to load the contributions for ${value}:`, error)
@@ -107,6 +153,7 @@
 	function showYear(value) {
 		year = value
 		active = null
+		reveal = false
 		// in 3D the new year's blocks rise from the floor
 		if (view === '3d') {
 			progress.set(Math.min(progress.current, TURN_MS), { duration: 0 })
@@ -182,6 +229,7 @@
 
 	// the first month is dropped if the next one would overlap it
 	const monthLabels = $derived.by(() => {
+		if (!latest) return []
 		const starts = shown.map((week) => parseISO(week.find(Boolean).date))
 		const labels = starts.map((start, i) =>
 			i === 0 || !isSameMonth(start, starts[i - 1]) ? formatMonthShort(start) : null
@@ -258,10 +306,37 @@
 	</span>
 {/snippet}
 
-{#if total >= MIN_TOTAL}
+{#snippet githubLink(className)}
+	<a
+		href="https://github.com/johannes-aas"
+		target="_blank"
+		rel="noopener noreferrer"
+		class={[
+			'inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-fg-strong',
+			className
+		]}
+	>
+		<GithubIcon class="size-4" />
+		johannes-aas
+		<ArrowUpRight class="-ml-1 size-4" />
+	</a>
+{/snippet}
+
+{#if !latest || latest.total >= MIN_TOTAL}
 	<section class="-mx-px mb-32">
 		<GridCard>
-			<div bind:clientWidth={width} class="relative">
+			<noscript>
+				<style>
+					.contributions {
+						display: none;
+					}
+				</style>
+				{@render githubLink()}
+			</noscript>
+			<div
+				bind:clientWidth={width}
+				class="contributions relative [--empty:color-mix(in_oklab,var(--color-fg)_8%,var(--color-body))]"
+			>
 				<div
 					class="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-4 max-md:items-center max-md:gap-y-0 md:pointer-events-none md:absolute md:inset-x-0 md:top-0 md:z-10 md:mb-0 md:flex-nowrap"
 				>
@@ -270,28 +345,41 @@
 						bind:clientHeight={headingHeight}
 						class="min-w-0 max-md:contents md:pb-6 md:*:pointer-events-auto"
 					>
+						<!-- until it has loaded, as tall as the busy title, which takes two lines below sm -->
 						<h2
-							class="text-2xl font-normal text-fg-strong max-md:basis-full max-sm:whitespace-pre-line"
+							class={[
+								'text-2xl font-normal text-fg-strong max-md:basis-full max-sm:whitespace-pre-line',
+								!latest && 'max-sm:min-h-16'
+							]}
 						>
-							{total >= BUSY_TOTAL ? m.contributions_title_busy() : m.contributions_title()}
+							<span class={loading && [PLACEHOLDER_TEXT, 'w-60 sm:w-72']}
+								>{latest?.total >= BUSY_TOTAL
+									? m.contributions_title_busy()
+									: m.contributions_title()}</span
+							>
 						</h2>
-						<p class="mt-1 text-fg-muted tabular-nums max-md:basis-full md:text-lg">{summary}</p>
-						<a
-							href="https://github.com/johannes-aas"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-fg-strong max-md:mt-2"
+						<p
+							aria-live="polite"
+							class="mt-1 text-fg-muted tabular-nums max-md:basis-full md:text-lg"
 						>
-							<GithubIcon class="size-4" />
-							johannes-aas
-							<ArrowUpRight class="-ml-1 size-4" />
-						</a>
+							<span class={loading && [PLACEHOLDER_TEXT, 'w-60']}>{summary}</span>
+						</p>
+						{@render githubLink('mt-4 max-md:mt-2')}
 					</div>
 					<div
 						bind:clientHeight={toggleHeight}
-						class="flex shrink-0 items-center gap-3 max-md:mt-2 md:pointer-events-auto md:pt-2"
+						class={[
+							'flex shrink-0 items-center gap-3 transition-opacity max-md:mt-2 md:pointer-events-auto md:pt-2',
+							!latest && 'opacity-50'
+						]}
 					>
-						<SelectRoot type="single" value={picked} onValueChange={pickYear} items={yearOptions}>
+						<SelectRoot
+							type="single"
+							value={picked}
+							onValueChange={pickYear}
+							items={yearOptions}
+							disabled={!latest}
+						>
 							<SelectTrigger aria-label={m.contributions_year()} class="max-sm:hidden">
 								<!-- as wide as the longest option, in any language, so picking one never resizes it -->
 								<span class="grid text-left">
@@ -314,6 +402,7 @@
 							label={m.contributions_view()}
 							value={view}
 							onValueChange={setView}
+							disabled={!latest}
 							class="w-22"
 						>
 							<ToggleGroupItem value="2d">2D</ToggleGroupItem>
@@ -325,22 +414,22 @@
 				<div
 					style:--above="{room.above}px"
 					style:--below="{room.below}px"
-					class="md:pt-(--above) md:pb-(--below)"
+					class="grid grid-cols-1 md:pt-(--above) md:pb-(--below)"
 				>
 					<div
 						bind:this={graph}
 						role="img"
 						aria-label={summary}
-						aria-busy={picked !== year}
+						aria-busy={loading || picked !== year}
 						style:--floor={floor}
 						class={[
-							'relative font-mono text-xs text-fg-muted transition-opacity',
+							'relative col-start-1 row-start-1 font-mono text-xs text-fg-muted transition-opacity',
 							picked !== year && 'opacity-50'
 						]}
 					>
 						<svg
 							viewBox="{box.left} {box.top} {box.width} {box.height}"
-							class="w-full overflow-visible"
+							class={['w-full overflow-visible', !latest && 'pointer-events-none']}
 						>
 							{#each blocks as block (block.day.date)}
 								<g
@@ -359,7 +448,13 @@
 											class="fill-[color-mix(in_oklab,var(--block),black_10%)]"
 										/>
 									{/if}
-									<polygon points={block.top} class="fill-(--block)" />
+									<polygon
+										points={block.top}
+										class={[
+											'fill-(--block)',
+											latest && reveal && block.day.count > 0 && 'motion-safe:animate-fill-in'
+										]}
+									/>
 								</g>
 							{/each}
 
@@ -422,6 +517,16 @@
 							</TooltipRoot>
 						</TooltipProvider>
 					</div>
+
+					{#if failed && !latest}
+						<Button
+							variant="outline"
+							class="relative col-start-1 row-start-1 place-self-center bg-body"
+							onclick={loadLatest}
+						>
+							{m.contributions_retry()}
+						</Button>
+					{/if}
 				</div>
 
 				<div
