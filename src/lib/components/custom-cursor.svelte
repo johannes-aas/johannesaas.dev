@@ -129,6 +129,7 @@
 					: content === 'read'
 						? 'h-9 w-22'
 						: 'size-4'}
+	{@const radiusClass = content === 'default' ? 'rounded-xs' : 'rounded-sm'}
 	{@const bgClass = content === 'hover' ? 'bg-cursor/60' : 'bg-cursor'}
 	{@const layer = (name) => [
 		'absolute flex items-center justify-center whitespace-nowrap transition-[opacity,transform] duration-200 ease-out',
@@ -137,8 +138,9 @@
 	<div class="pointer-events-none fixed inset-0 z-9999 [view-transition-name:cursor]">
 		<div
 			class={[
-				'absolute top-0 left-0 flex items-center justify-center overflow-hidden rounded-full text-sm font-semibold tracking-widest text-cursor-fg transition-[width,height,opacity,background-color] duration-200 ease-out',
+				'absolute top-0 left-0 flex items-center justify-center overflow-hidden text-sm font-semibold tracking-widest text-cursor-fg transition-[width,height,border-radius,opacity,background-color] duration-200 ease-out',
 				sizeClass,
+				radiusClass,
 				bgClass,
 				!visible && 'opacity-0',
 				!labelled && 'in-[.safari]:opacity-0'
