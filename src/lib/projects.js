@@ -11,7 +11,7 @@ export const getProjects = () => [
 		imageDark: '/images/projects/healthtech/thumbnail-dark.webp',
 		imagePosition: 'bottom',
 		demoUrl: 'https://healthtech-demo-theta.vercel.app/foreman',
-		githubUrl: 'https://github.com/IT2901-Group-7-2026'
+		githubUrl: 'https://github.com/johannes-aas/healthtech-demo'
 	},
 	{
 		slug: 'react-calendar',

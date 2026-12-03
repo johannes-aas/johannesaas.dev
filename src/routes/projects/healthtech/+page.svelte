@@ -31,7 +31,7 @@
 		label: m.healthtech_cta(),
 		note: m.healthtech_cta_note()
 	}}
-	links={[{ href: 'https://github.com/IT2901-Group-7-2026', label: m.project_github() }]}
+	links={[{ href: 'https://github.com/johannes-aas/healthtech-demo', label: m.project_github() }]}
 	hero={shot('thumbnail', m.healthtech_alt_overview(), 1440, 864)}
 	sections={[
 		{
