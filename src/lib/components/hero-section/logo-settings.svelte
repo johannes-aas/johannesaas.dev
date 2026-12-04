@@ -71,7 +71,8 @@
 
 	const sliders = [...formSliders, ...motionSliders]
 
-	let { open = $bindable(false) } = $props()
+	let { open = $bindable(false), hasReset = false } = $props()
+	let corners = $derived(hasReset ? 'rounded-tl-sm' : 'rounded-l-sm')
 	let container
 	let trigger = $state(null)
 
@@ -174,6 +175,7 @@
 	<div
 		class={[
 			'absolute z-10 overflow-hidden border transition-[top,left,width,height,background-color] duration-300 ease-in-out',
+			corners,
 			open
 				? 'w-72 max-w-[calc(100vw-1.5rem)] border-border-subtle bg-panel'
 				: 'size-14 border-border-subtle bg-body sm:size-18'
@@ -269,6 +271,7 @@
 		bind:ref={trigger}
 		class={[
 			'absolute inset-0 z-20 text-fg transition-[opacity,color,background-color] duration-200 ease-in-out hover:text-fg-strong',
+			corners,
 			open && 'pointer-events-none opacity-0'
 		]}
 		onclick={() => setOpen(true)}

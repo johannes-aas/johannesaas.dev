@@ -475,11 +475,11 @@
 	<div
 		class="absolute top-[clamp(0px,100%-29rem,16%)] right-0 z-20 -mt-px -mr-px hidden md:flex md:flex-col"
 	>
-		<LogoSettings bind:open={settingsOpen} />
+		<LogoSettings bind:open={settingsOpen} hasReset={settingsModified && !settingsOpen} />
 		{#if settingsModified && !settingsOpen}
 			<Button
 				variant="cell"
-				class="-mt-px size-14 bg-body sm:size-18"
+				class="-mt-px size-14 rounded-bl-sm bg-body sm:size-18"
 				onclick={() => logoControls.set({ ...logoDefaults })}
 				aria-label={m.logo_reset_defaults()}
 				title={m.logo_reset_defaults()}
@@ -501,7 +501,7 @@
 			aria-label="GitHub"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="h-14 flex-1 rounded-l-sm bg-body sm:h-18 lg:col-start-2 lg:-ml-px lg:w-18 lg:flex-none lg:rounded-none"
+			class="h-14 flex-1 rounded-l-sm bg-body sm:h-18 lg:col-start-2 lg:-ml-px lg:w-18 lg:flex-none lg:rounded-bl-none"
 		>
 			<GithubIcon aria-hidden="true" />
 		</Button>
@@ -511,7 +511,7 @@
 			aria-label="LinkedIn"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="-ml-px h-14 flex-1 bg-body sm:h-18 lg:-mt-px lg:ml-0 lg:w-18 lg:flex-none"
+			class="-ml-px h-14 flex-1 bg-body sm:h-18 lg:-mt-px lg:ml-0 lg:w-18 lg:flex-none lg:rounded-tl-sm"
 		>
 			<LinkedinIcon aria-hidden="true" />
 		</Button>
