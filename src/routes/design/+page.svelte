@@ -324,7 +324,7 @@
 		</div>
 	</section>
 	<aside
-		class="hidden w-[calc(9rem-2px)] flex-none border-l border-border-subtle pt-[11.25rem] pb-20 sm:block"
+		class="hidden w-[calc(9rem-2px)] flex-none border-l border-border-subtle pt-[calc(--spacing(30)+var(--text-6xl)*var(--leading-tight))] pb-20 sm:block"
 	>
 		<!-- header is 18 + 2px of grid lines -->
 		<div class="sticky top-[calc(--spacing(18)+2px+--spacing(6))] flex flex-col items-center">
