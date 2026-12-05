@@ -45,8 +45,12 @@
 		if (event.target === event.currentTarget && !$mobileMenuOpen) hasOpened = false
 	}
 
+	function isCurrent(href) {
+		return deLocalizeHref(href) === deLocalizeHref(page.url.pathname)
+	}
+
 	function onLinkClick(event, href) {
-		if (deLocalizeHref(href) === deLocalizeHref(page.url.pathname)) {
+		if (isCurrent(href)) {
 			event.preventDefault()
 			$mobileMenuOpen = false
 		}
@@ -79,13 +83,17 @@
 			<div class="overflow-hidden">
 				<a
 					{href}
+					aria-current={isCurrent(href) ? 'page' : undefined}
 					onclick={(event) => onLinkClick(event, href)}
 					style:animation-delay="{250 + i * 80}ms"
 					class={[
-						'block py-1 pl-2 font-display text-6xl leading-[1.15] font-bold tracking-tight text-fg-strong italic',
+						'flex items-center justify-end gap-6 py-1 pr-2 font-display text-6xl leading-[1.15] font-bold tracking-tight text-fg-strong italic',
 						$mobileMenuOpen && 'animate-menu-link'
 					]}
 				>
+					{#if isCurrent(href)}
+						<span class="size-3 shrink-0 rounded-xs bg-primary" aria-hidden="true"></span>
+					{/if}
 					{label}
 				</a>
 			</div>
