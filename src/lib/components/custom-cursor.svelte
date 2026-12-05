@@ -13,10 +13,19 @@
 	let renderY = $state(0)
 	let visible = $state(false)
 	let copied = $state(false)
-	let variant = $state('default') // 'default' | 'hover' | 'link' | 'copy' | 'read'
+	let variant = $state('default') // a key of SIZES other than 'copied'
+
+	const SIZES = {
+		default: 'size-4',
+		hover: 'size-8',
+		link: 'size-10',
+		copy: 'size-10',
+		read: 'h-9 w-22',
+		copied: 'h-9 w-24'
+	}
 
 	const content = $derived(copied ? 'copied' : variant)
-	const labelled = $derived(['link', 'copy', 'read', 'copied'].includes(content))
+	const labelled = $derived(!['default', 'hover'].includes(content))
 
 	// base.css hides Safari's native cursor only while this is set
 	$effect(() => {
@@ -37,14 +46,13 @@
 			link.origin !== window.location.origin
 		)
 	}
-	const READ_SELECTOR = '[data-cursor="read"]'
-	const COPY_SELECTOR = '[data-cursor="copy"]'
 	const COPIED_DURATION = 1500
 
+	// data-cursor names a labelled variant: copy or read
 	const getVariant = (target) => {
 		if (!(target instanceof Element)) return 'default'
-		if (target.closest(COPY_SELECTOR)) return 'copy'
-		if (target.closest(READ_SELECTOR)) return 'read'
+		const labelled = target.closest('[data-cursor]')
+		if (labelled) return labelled.dataset.cursor
 		if (isExternalLink(target)) return 'link'
 		if (target.closest(INTERACTIVE_SELECTOR)) return 'hover'
 		return 'default'
@@ -119,16 +127,6 @@
 </script>
 
 {#if finePointer.current}
-	{@const sizeClass =
-		content === 'copied'
-			? 'h-9 w-24'
-			: content === 'hover'
-				? 'size-8'
-				: content === 'link' || content === 'copy'
-					? 'size-10'
-					: content === 'read'
-						? 'h-9 w-22'
-						: 'size-4'}
 	{@const radiusClass = content === 'default' ? 'rounded-xs' : 'rounded-sm'}
 	{@const bgClass = content === 'hover' ? 'bg-cursor/60' : 'bg-cursor'}
 	{@const layer = (name) => [
@@ -139,7 +137,7 @@
 		<div
 			class={[
 				'absolute top-0 left-0 flex items-center justify-center overflow-hidden text-sm font-semibold tracking-widest text-cursor-fg transition-[width,height,border-radius,opacity,background-color] duration-200 ease-out',
-				sizeClass,
+				SIZES[content],
 				radiusClass,
 				bgClass,
 				!visible && 'opacity-0',
