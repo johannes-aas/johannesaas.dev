@@ -108,23 +108,23 @@
 		<ThemeSwitcher />
 		<Button
 			variant="header"
-			class={['sm:hidden', $mobileMenuOpen && 'bg-panel text-fg-strong']}
+			class={['w-24 sm:hidden', $mobileMenuOpen && 'bg-panel text-fg-strong']}
 			onclick={toggleMenu}
 			aria-label={$mobileMenuOpen ? m.nav_close_menu() : m.nav_open_menu()}
 			aria-expanded={$mobileMenuOpen}
 			aria-controls="mobile-menu"
 		>
-			<span class="relative block size-6" aria-hidden="true">
+			<span class="relative block h-6 w-9" aria-hidden="true">
 				<span
 					class={[
 						'absolute top-1/2 left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]',
-						$mobileMenuOpen ? 'translate-y-0 rotate-45' : '-translate-y-1'
+						$mobileMenuOpen ? 'translate-y-0 rotate-45 scale-x-67' : '-translate-y-1'
 					]}
 				></span>
 				<span
 					class={[
 						'absolute top-1/2 left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]',
-						$mobileMenuOpen ? 'translate-y-0 -rotate-45' : 'translate-y-1'
+						$mobileMenuOpen ? 'translate-y-0 -rotate-45 scale-x-67' : 'translate-y-1'
 					]}
 				></span>
 			</span>
