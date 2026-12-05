@@ -196,10 +196,12 @@
 			<div class="flex h-13 items-stretch justify-between">
 				<Button
 					class="h-full w-[calc(50%+1px)] border-r border-border-subtle text-sm text-fg hover:text-fg-strong"
-					onclick={randomize}
+					onclick={reset}
+					aria-label={m.logo_reset_defaults()}
+					title={m.logo_reset_defaults()}
 				>
-					<Shuffle class="size-3.5 stroke-2" aria-hidden="true" />
-					<span>{m.logo_randomize()}</span>
+					<RotateCcw class="size-3.5 stroke-2" aria-hidden="true" />
+					<span>{m.logo_reset()}</span>
 				</Button>
 				<Button
 					class="w-[calc(--spacing(14)+1px)] border-l border-border-subtle text-fg hover:text-fg-strong sm:w-[calc(--spacing(18)+1px)]"
@@ -249,12 +251,10 @@
 			<div class="flex border-t border-border-subtle">
 				<Button
 					class="h-13 flex-1 text-sm text-fg hover:text-fg-strong"
-					onclick={reset}
-					aria-label={m.logo_reset_defaults()}
-					title={m.logo_reset_defaults()}
+					onclick={randomize}
 				>
-					<RotateCcw class="size-3.5 stroke-2" aria-hidden="true" />
-					<span>{m.logo_reset()}</span>
+					<Shuffle class="size-3.5 stroke-2" aria-hidden="true" />
+					<span>{m.logo_randomize()}</span>
 				</Button>
 				<Button
 					class="h-13 flex-1 border-l border-border-subtle text-sm text-fg hover:text-fg-strong"
