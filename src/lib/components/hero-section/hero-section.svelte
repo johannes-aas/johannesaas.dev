@@ -401,7 +401,7 @@
 >
 	<div
 		class={[
-			'relative mx-auto transition-transform duration-500 ease-in-out motion-reduce:transition-none',
+			'relative mx-auto transition-transform duration-400 ease-in-out motion-reduce:transition-none',
 			settingsOpen && 'z-10 -translate-x-32'
 		]}
 		ontransitionend={(e) => e.target === e.currentTarget && handleScroll()}

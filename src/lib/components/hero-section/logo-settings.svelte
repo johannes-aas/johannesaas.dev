@@ -174,7 +174,7 @@
 <div class="relative size-14 sm:size-18" bind:this={container}>
 	<div
 		class={[
-			'absolute z-10 overflow-hidden border transition-[top,left,width,height,background-color] duration-300 ease-in-out',
+			'absolute z-10 overflow-hidden border transition-[top,left,width,height,background-color] duration-400 ease-in-out',
 			corners,
 			open
 				? 'w-72 max-w-[calc(100vw-1.5rem)] border-border-subtle bg-panel'
