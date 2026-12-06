@@ -25,6 +25,7 @@
 @theme {
 	--font-sans: 'Funnel Sans', sans-serif;
 	--font-display: 'Playfair Display', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+	--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Swatch previews live on :root so a swatch can show any theme without applying it. */
