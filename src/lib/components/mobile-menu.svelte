@@ -1,4 +1,5 @@
 <script>
+	import { untrack } from 'svelte'
 	import { page } from '$app/state'
 	import { deLocalizeHref } from '$lib/paraglide/runtime'
 	import { mobileMenuOpen } from '$lib/stores/panelState'
@@ -7,8 +8,15 @@
 
 	let hasOpened = $state(false)
 
+	// Snapshotted on open so the indicator doesn't jump while the menu closes over a navigation.
+	let openedPath = $state()
+	let indicatorPath = $state()
+
 	$effect.pre(() => {
-		if ($mobileMenuOpen) hasOpened = true
+		if (!$mobileMenuOpen) return
+		hasOpened = true
+		openedPath = untrack(() => deLocalizeHref(page.url.pathname))
+		indicatorPath = openedPath
 	})
 
 	$effect(() => {
@@ -53,6 +61,8 @@
 		if (isCurrent(href)) {
 			event.preventDefault()
 			$mobileMenuOpen = false
+		} else {
+			indicatorPath = deLocalizeHref(href)
 		}
 	}
 </script>
@@ -91,9 +101,15 @@
 						$mobileMenuOpen && 'animate-menu-link'
 					]}
 				>
-					{#if isCurrent(href)}
-						<span class="size-3 shrink-0 rounded-xs bg-primary" aria-hidden="true"></span>
-					{/if}
+					<span
+						style:animation-delay="{500 + i * 80}ms"
+						class={[
+							'size-3 shrink-0 rounded-xs bg-primary transition-[scale] duration-300 ease-out',
+							deLocalizeHref(href) === indicatorPath ? 'scale-100' : 'scale-0',
+							$mobileMenuOpen && deLocalizeHref(href) === openedPath && 'animate-menu-indicator'
+						]}
+						aria-hidden="true"
+					></span>
 					{label}
 				</a>
 			</div>

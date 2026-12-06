@@ -13,6 +13,7 @@
 	--animate-menu-out: menu-out 700ms cubic-bezier(0.76, 0, 0.24, 1) both;
 	--animate-menu-line: menu-line 700ms cubic-bezier(0.76, 0, 0.24, 1) both;
 	--animate-menu-link: menu-link 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+	--animate-menu-indicator: menu-indicator 500ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 
 	/* --empty is set on the contribution graph: Tailwind's fallback for a color-mix() in here would
 	   always use theme 1's colors */
@@ -52,6 +53,11 @@
 		}
 		to {
 			transform: translateY(0);
+		}
+	}
+	@keyframes menu-indicator {
+		from {
+			scale: 0;
 		}
 	}
 	@keyframes dialog-in {
