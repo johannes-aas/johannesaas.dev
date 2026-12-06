@@ -36,7 +36,7 @@
 	const fonts = [
 		{ name: 'font-display', family: 'Playfair Display', font: 'font-display italic' },
 		{ name: 'font-sans', family: 'Funnel Sans', font: 'font-sans' },
-		{ name: 'font-mono', family: 'System monospace', font: 'font-mono' }
+		{ name: 'font-mono', family: 'Geist Mono', font: 'font-mono' }
 	]
 
 	const textStyles = [
@@ -59,10 +59,10 @@
 		{ role: 'Small', sample: 'Funnel Sans Regular 14', classes: 'text-sm text-fg-muted' },
 		{
 			role: 'Eyebrow',
-			sample: 'Mono 12 uppercase',
+			sample: 'Geist Mono Regular 12',
 			classes: 'font-mono text-xs tracking-widest text-fg-muted uppercase'
 		},
-		{ role: 'Meta', sample: 'Mono 12', classes: 'font-mono text-xs text-fg-muted' }
+		{ role: 'Meta', sample: 'Geist Mono Regular 12', classes: 'font-mono text-xs text-fg-muted' }
 	]
 
 	let thickness = $state(1)

@@ -83,7 +83,11 @@
 		const parts = Object.fromEntries(
 			osloTime.formatToParts(new Date()).map((p) => [p.type, p.value])
 		)
-		clock = { hour: parts.hour, minute: parts.minute, offset: parts.timeZoneName }
+		clock = {
+			hour: parts.hour,
+			minute: parts.minute,
+			offset: parts.timeZoneName.replace(/^GMT/, '')
+		}
 	}
 
 	let innerWidth = 1000
@@ -533,9 +537,9 @@
 	>
 		<span>{m.hero_country()}</span>
 		<span class="text-fg-strong">-</span>
-		<span class="font-mono text-fg-strong slashed-zero">
+		<span class="font-mono text-fg-strong">
 			{clock?.hour ?? '--'}<span class="text-primary-text">:</span>{clock?.minute ?? '--'}
 		</span>
-		<span class="text-primary-text">{clock?.offset ?? 'GMT+?'}</span>
+		<span class="text-primary-text">GMT<span class="font-mono">{clock?.offset ?? '+?'}</span></span>
 	</div>
 </section>

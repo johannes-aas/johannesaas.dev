@@ -78,7 +78,8 @@
 			<p class="max-w-xl text-fg">{summary}</p>
 			<div class="flex flex-wrap gap-2">
 				{#each technologies as tech (tech)}
-					<span class="rounded-sm border border-border bg-body px-2 py-1 text-sm text-fg-strong"
+					<span
+						class="rounded-sm border border-border bg-body px-2 py-1 font-mono text-sm text-fg-strong"
 						>{tech}</span
 					>
 				{/each}

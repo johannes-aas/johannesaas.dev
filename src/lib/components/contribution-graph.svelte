@@ -114,6 +114,16 @@
 		return m.contributions_summary_year({ count: contributions.total, year })
 	})
 
+	// the summary split around its count, so the count alone can be set in mono
+	const COUNT_MARK = '\u{E000}'
+	const summaryAround = $derived(
+		latest &&
+			(year === LAST_YEAR
+				? m.contributions_summary({ count: COUNT_MARK })
+				: m.contributions_summary_year({ count: COUNT_MARK, year })
+			).split(COUNT_MARK)
+	)
+
 	async function load(value) {
 		const response = await fetch(`/api/contributions/${value}`, {
 			signal: AbortSignal.timeout(LOAD_TIMEOUT_MS)
@@ -362,7 +372,11 @@
 							aria-live="polite"
 							class="mt-1 text-fg-muted tabular-nums max-md:basis-full md:text-lg"
 						>
-							<span class={loading && [PLACEHOLDER_TEXT, 'w-60']}>{summary}</span>
+							<span class={loading && [PLACEHOLDER_TEXT, 'w-60']}
+								>{#if summaryAround}{summaryAround[0]}<span class="font-mono"
+										>{contributions.total}</span
+									>{summaryAround[1]}{:else}{summary}{/if}</span
+							>
 						</p>
 						{@render githubLink('mt-4 max-md:mt-2')}
 					</div>

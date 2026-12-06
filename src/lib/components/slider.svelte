@@ -120,7 +120,7 @@
 		class="absolute inset-y-0 w-1 opacity-0"
 	/>
 	<span class="relative text-sm text-fg-strong">{label}</span>
-	<span class="relative font-mono text-sm text-fg tabular-nums">{formatted}</span>
+	<span class="relative font-mono text-sm text-fg">{formatted}</span>
 	<!-- ticks and text recoloured for the filled part, clipped to the fill -->
 	<div
 		aria-hidden="true"
@@ -134,6 +134,6 @@
 			<div class="absolute inset-y-2.5 w-px bg-primary-fg/30" style:left="{left}%"></div>
 		{/each}
 		<span class="relative">{label}</span>
-		<span class="relative font-mono tabular-nums">{formatted}</span>
+		<span class="relative font-mono">{formatted}</span>
 	</div>
 </SliderPrimitive.Root>
