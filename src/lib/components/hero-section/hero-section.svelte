@@ -43,6 +43,9 @@
 	const SETTLE_TIME = 600
 
 	const INTRO_SMOOTHING = 0.5
+	// the first glide to the cursor starts this slow and eases back to `smoothing` over HANDOFF_TIME ms
+	const HANDOFF_SMOOTHING = 0.9
+	const HANDOFF_TIME = 1500
 	const CURSOR_DELAY = 90
 	const SCROLL_SMOOTHING = 0.08
 
@@ -113,6 +116,7 @@
 
 	let frame = null
 	let lastTime = 0
+	let handoffStart = -Infinity
 
 	// no cursor to follow, so the layers ride the scroll instead
 	let scrollDriven = $derived(!finePointer.current)
@@ -137,7 +141,8 @@
 			return
 		}
 
-		if (!pointerActive || distance === 0) {
+		// the cursor is tracked during the intro but only followed once it ends
+		if (!introDone || !pointerActive || distance === 0) {
 			targetX = 0
 			targetY = 0
 			return
@@ -168,7 +173,9 @@
 		const dt = Math.min((time - lastTime) / 1000, 0.1)
 		lastTime = time
 
-		const trail = introDone ? (scrollDriven ? SCROLL_SMOOTHING : smoothing) : INTRO_SMOOTHING
+		const handoff = Math.min((time - handoffStart) / HANDOFF_TIME, 1)
+		const follow = HANDOFF_SMOOTHING + (smoothing - HANDOFF_SMOOTHING) * handoff
+		const trail = introDone ? (scrollDriven ? SCROLL_SMOOTHING : follow) : INTRO_SMOOTHING
 		;[offsetX, velX] = springTo(offsetX, targetX, velX, trail, dt)
 		;[offsetY, velY] = springTo(offsetY, targetY, velY, trail, dt)
 
@@ -196,7 +203,7 @@
 	}
 
 	const handleMouseMove = (e) => {
-		if (scrollDriven || !introDone) return
+		if (scrollDriven) return
 		const x = e.clientX
 		const y = e.clientY
 		// queued, not debounced, so the stack trails by a steady beat instead of jumping
@@ -232,6 +239,11 @@
 		startAnimation()
 	}
 
+	// some browsers fire this when content appears under a still cursor, before any mousemove
+	const handlePointerOver = (e) => {
+		if (!pointerActive && e.pointerType === 'mouse') handleMouseMove(e)
+	}
+
 	const handleDocumentLeave = () => {
 		pointerActive = false
 		updateTarget()
@@ -256,6 +268,7 @@
 
 		after(LAYERS_DELAY + layers * LAYER_STAGGER + SETTLE_TIME, () => {
 			introDone = true
+			handoffStart = performance.now()
 			handleScroll()
 		})
 	}
@@ -263,12 +276,12 @@
 	const skipIntro = () => {
 		revealedPaths = PATHS.length
 		revealedLayers = layers - 1
+		introDone = true
 		updateTarget()
 		offsetX = targetX
 		offsetY = targetY
 		velX = 0
 		velY = 0
-		introDone = true
 		handleScroll()
 	}
 
@@ -280,7 +293,6 @@
 			frame = null
 		}
 		introDone = false
-		pointerActive = false
 		scrollProgress = 0
 		targetX = 0
 		targetY = 0
@@ -384,7 +396,7 @@
 </script>
 
 <svelte:window onresize={handleResize} onscroll={handleScroll} onmousemove={handleMouseMove} />
-<svelte:document onmouseleave={handleDocumentLeave} />
+<svelte:document onmouseleave={handleDocumentLeave} onpointerover={handlePointerOver} />
 
 <noscript>
 	<style>
