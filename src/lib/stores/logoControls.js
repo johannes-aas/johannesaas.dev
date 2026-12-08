@@ -4,7 +4,7 @@ import { writable } from 'svelte/store'
 // own opening look below, which is tuned to make a stronger first impression.
 export const logoDefaults = {
 	thickness: 0.5,
-	spread: 3.2,
+	spread: 3.5,
 	speed: 2.8,
 	layers: 10,
 	scaleStep: -0.02,
@@ -13,7 +13,7 @@ export const logoDefaults = {
 
 export const logoControls = writable({
 	thickness: 0.5,
-	spread: 3.2,
+	spread: 3.5,
 	speed: 2.8,
 	layers: 10,
 	scaleStep: -0.02,
