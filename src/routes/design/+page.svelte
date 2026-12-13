@@ -154,11 +154,11 @@
 			</div>
 		</div>
 		<div class="flex flex-col gap-10">
-			{#each groups as { title, tokens }}
+			{#each groups as { title, tokens } (title)}
 				<div>
 					<h2 class="mb-4 text-2xl font-normal">{title}</h2>
 					<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-						{#each tokens as { name, bg }}
+						{#each tokens as { name, bg } (name)}
 							<div class="overflow-hidden rounded-sm border border-border-subtle bg-panel">
 								<!-- backdrop is translucent: show it over body (right) next to body alone (left) -->
 								<div
@@ -175,10 +175,10 @@
 		</div>
 		<h2 class="mt-16 mb-4 text-2xl font-normal">Borders on backgrounds</h2>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-			{#each borderBgs as { label, bg }}
+			{#each borderBgs as { label, bg } (label)}
 				<div class="flex flex-col gap-4">
 					<p class="font-mono text-xs text-fg-muted">{label} · {bg}</p>
-					{#each borderTokens as { name, border }}
+					{#each borderTokens as { name, border } (name)}
 						<div class={['flex h-28 rounded-sm border p-3', bg, border]}>
 							<div class={['flex flex-1 items-end rounded-sm border p-2', border]}>
 								<p class="font-mono text-sm text-fg-strong">{name}</p>
@@ -191,7 +191,7 @@
 
 		<h2 class="mt-16 mb-4 text-2xl font-normal">Text on backgrounds</h2>
 		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-			{#each cards as { label, name, bg }}
+			{#each cards as { label, name, bg } (name)}
 				<div class={['flex flex-col gap-2 rounded-sm border border-border-subtle p-6', bg]}>
 					<p class="font-mono text-xs text-fg-muted">{label} · bg-{name}</p>
 					<p class="text-2xl font-normal text-fg-strong">Heading in fg-strong</p>

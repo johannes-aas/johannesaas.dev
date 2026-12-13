@@ -9,7 +9,6 @@
 	import X from '@lucide/svelte/icons/x'
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw'
 	import Play from '@lucide/svelte/icons/play'
-	import Magnet from '@lucide/svelte/icons/magnet'
 	import { Shuffle } from '@lucide/svelte'
 	import { tick } from 'svelte'
 
@@ -83,13 +82,11 @@
 
 	let panelX = $state(0)
 	let panelY = $state(0)
-	let panelWidth = $state(0)
 
 	function updatePosition() {
 		if (!open || !container) return
 		const rect = container.getBoundingClientRect()
 		const targetWidth = Math.min(PANEL_WIDTH, window.innerWidth - EDGE_PADDING * 2)
-		panelWidth = targetWidth
 
 		const idealLeft = rect.right - targetWidth
 		const idealTop = rect.top

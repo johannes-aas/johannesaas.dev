@@ -19,6 +19,7 @@
 	let thumbWidth = $state(0)
 
 	// plain Map with imperative measure(): a reactive version formed an update loop
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	const items = new Map()
 
 	function measure() {

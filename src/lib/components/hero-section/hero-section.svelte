@@ -429,7 +429,7 @@
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg"
 		>
-			{#each Array(layers) as _, i (i)}
+			{#each { length: layers }, i (i)}
 				<g
 					class="layer stroke-primary transition-opacity duration-950 ease-out motion-reduce:transition-none [.skip-intro_&]:transition-none"
 					stroke-width={thickness}
