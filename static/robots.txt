@@ -2,4 +2,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://johannesaas.dev/sitemap.xml
+Sitemap: https://www.johannesaas.dev/sitemap.xml

@@ -1,6 +1,6 @@
 import { localizeHref } from '$lib/paraglide/runtime'
 
-export const SITE_URL = 'https://johannesaas.dev'
+export const SITE_URL = 'https://www.johannesaas.dev'
 export const SITE_NAME = 'Johannes Aas'
 
 export const socials = {
