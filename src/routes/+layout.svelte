@@ -3,7 +3,6 @@
 	import { page } from '$app/state'
 	import { locales, localizeHref } from '$lib/paraglide/runtime'
 	import '../app.css'
-	import favicon from '$lib/assets/favicon.svg'
 	import { dev } from '$app/environment'
 	import { injectAnalytics } from '@vercel/analytics/sveltekit'
 	import { onNavigate, afterNavigate } from '$app/navigation'
@@ -163,10 +162,6 @@
 		})
 	})
 </script>
-
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
 
 <CustomCursor />
 

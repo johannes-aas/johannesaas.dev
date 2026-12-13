@@ -168,7 +168,7 @@
 	/>
 {/snippet}
 
-<div class="relative size-14 sm:size-18" bind:this={container}>
+<div class="relative size-14 sm:size-18" bind:this={container} data-nosnippet>
 	<div
 		class={[
 			'absolute z-10 overflow-hidden border transition-[top,left,width,height,background-color] duration-400 ease-in-out',

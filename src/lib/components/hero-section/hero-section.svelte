@@ -462,7 +462,8 @@
 					style:opacity={j < revealedPaths ? 1 : 0}
 					style:transform="translateY({j < revealedPaths ? 0 : '0.4em'})"
 				>
-					{text}
+					<!-- the trailing space separates the words in the text itself; layout drops it at the line end -->
+					{`${text} `}
 				</span>
 			{/each}
 		</h1>
@@ -546,6 +547,7 @@
 			settingsOpen ? 'lg:pointer-events-none lg:opacity-15' : 'lg:z-20'
 		]}
 		aria-label={m.hero_local_time()}
+		data-nosnippet
 	>
 		<span>{m.hero_country()}</span>
 		<span class="text-fg-strong">-</span>
