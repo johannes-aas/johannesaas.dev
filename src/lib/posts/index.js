@@ -14,7 +14,7 @@ for (const [path, module] of Object.entries(modules)) {
 	}
 }
 
-export const getPosts = () => {
-	const merged = { ...byLocale[baseLocale], ...byLocale[getLocale()] }
+export const getPosts = (locale = getLocale()) => {
+	const merged = { ...byLocale[baseLocale], ...byLocale[locale] }
 	return Object.values(merged).sort((a, b) => compareDesc(a.meta.date, b.meta.date))
 }

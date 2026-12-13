@@ -1,5 +1,6 @@
 <script>
 	import CaseStudy from '$lib/components/case-study.svelte'
+	import Seo from '$lib/components/seo.svelte'
 	import { m } from '$lib/paraglide/messages'
 
 	const shot = (name, alt, width = 1440, height = 900) => ({
@@ -9,6 +10,8 @@
 		height
 	})
 </script>
+
+<Seo title="HealthTech" description={m.project_healthtech_description()} />
 
 <CaseStudy
 	title="HealthTech"

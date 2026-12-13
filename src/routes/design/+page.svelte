@@ -14,6 +14,8 @@
 		SelectItem
 	} from '$lib/components/select'
 	import { DialogRoot, DialogOverlay, DialogContent, DialogTitle } from '$lib/components/dialog'
+	import Seo from '$lib/components/seo.svelte'
+	import { m } from '$lib/paraglide/messages'
 
 	const cards = [
 		{ label: 'Body', name: 'body', bg: 'bg-body' },
@@ -121,6 +123,8 @@
 		}
 	]
 </script>
+
+<Seo title={m.meta_design_title()} description={m.meta_design_description()} />
 
 {#snippet swatches()}
 	{#each themeIds as id, i (id)}

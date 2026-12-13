@@ -1,5 +1,6 @@
 <script>
 	import CaseStudy from '$lib/components/case-study.svelte'
+	import Seo from '$lib/components/seo.svelte'
 	import { m } from '$lib/paraglide/messages'
 
 	const shot = (name, alt, width, height) => ({
@@ -10,6 +11,8 @@
 	})
 	const phone = (name, alt) => shot(name, alt, 390, 438)
 </script>
+
+<Seo title="React Calendar" description={m.project_react_calendar_description()} />
 
 <CaseStudy
 	title="React Calendar"

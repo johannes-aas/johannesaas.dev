@@ -1,5 +1,6 @@
 ---
 title: Første innlegg
+description: Det aller første blogginnlegget på johannesaas.dev.
 date: 2025-09-28
 cover: '/images/blog/first-post.png'
 ---

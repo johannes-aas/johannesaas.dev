@@ -96,5 +96,11 @@
 	"logo_avoid": "Avoid",
 	"language_label": "Language",
 	"hero_role_top": "Frontend ",
-	"hero_role_bottom": "developer"
+	"hero_role_bottom": "developer",
+	"meta_home_description": "Johannes Aas is a frontend developer, studying Computer Science at NTNU.",
+	"meta_about_description": "A developer with a strong interest in design and interaction, studying Computer Science at NTNU and building for the student organizations Online and Login.",
+	"meta_projects_description": "Projects and websites I've built",
+	"meta_blog_description": "Thoughts and notes on design and tech.",
+	"meta_design_title": "Design system",
+	"meta_design_description": "The colour themes and components this site is built with."
 }

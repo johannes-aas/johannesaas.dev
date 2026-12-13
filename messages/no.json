@@ -96,5 +96,11 @@
 	"logo_avoid": "Unngå",
 	"language_label": "Språk",
 	"hero_role_top": "Frontend-",
-	"hero_role_bottom": "utvikler"
+	"hero_role_bottom": "utvikler",
+	"meta_home_description": "Johannes Aas er frontend-utvikler som studerer informatikk ved NTNU.",
+	"meta_about_description": "Utvikler med stor interesse for design og interaksjon, med studier i informatikk ved NTNU og erfaring fra linjeforeningene Online og Login.",
+	"meta_projects_description": "Prosjekter og nettsider jeg har laget",
+	"meta_blog_description": "Tanker og notater om design og tech.",
+	"meta_design_title": "Designsystem",
+	"meta_design_description": "Fargetemaene og komponentene denne nettsiden er bygget med."
 }

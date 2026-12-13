@@ -3,7 +3,22 @@
 	import GridLine from '$lib/components/grid-line.svelte'
 	import SelectedWorks from '$lib/components/selected-works.svelte'
 	import ContributionGraph from '$lib/components/contribution-graph.svelte'
+	import Seo from '$lib/components/seo.svelte'
+	import { m } from '$lib/paraglide/messages'
+	import { SITE_NAME, SITE_URL, absoluteUrl, socials } from '$lib/site.js'
+
+	const person = $derived({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: SITE_NAME,
+		url: SITE_URL,
+		image: absoluteUrl('/images/johannes.jpeg'),
+		jobTitle: m.hero_role_top() + m.hero_role_bottom(),
+		sameAs: Object.values(socials)
+	})
 </script>
+
+<Seo description={m.meta_home_description()} schema={person} />
 
 <HeroSection />
 

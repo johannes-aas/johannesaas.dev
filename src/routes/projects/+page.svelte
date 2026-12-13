@@ -1,12 +1,15 @@
 <script>
 	import ProjectCard from '$lib/components/project-card.svelte'
 	import PageHeading from '$lib/components/page-heading.svelte'
+	import Seo from '$lib/components/seo.svelte'
 	import { m } from '$lib/paraglide/messages'
 	import { getContribProjects, getProjects } from '$lib/projects.js'
 
 	const projects = getProjects()
 	const contribProjects = getContribProjects()
 </script>
+
+<Seo title={m.projects_title()} description={m.meta_projects_description()} />
 
 <!-- grids use -mx-px so the outer card borders sit exactly on the layout's side lines -->
 <PageHeading class="px-6 sm:px-10">{m.projects_title()}</PageHeading>

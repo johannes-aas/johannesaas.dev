@@ -1,5 +1,6 @@
 <script>
 	import TintedImage from '$lib/components/tinted-image.svelte'
+	import Seo from '$lib/components/seo.svelte'
 	import { m } from '$lib/paraglide/messages'
 
 	const links = {
@@ -9,6 +10,8 @@
 
 	const background = $derived(m.about_background.parts())
 </script>
+
+<Seo title={m.about_title()} description={m.meta_about_description()} />
 
 <section class="mx-auto max-w-4xl px-4 py-20">
 	<div class="mx-auto flex flex-col items-center gap-20 md:flex-row">
