@@ -249,10 +249,7 @@
 			{/if}
 
 			<div class="flex border-t border-border-subtle">
-				<Button
-					class="h-13 flex-1 text-sm text-fg hover:text-fg-strong"
-					onclick={randomize}
-				>
+				<Button class="h-13 flex-1 text-sm text-fg hover:text-fg-strong" onclick={randomize}>
 					<Shuffle class="size-3.5 stroke-2" aria-hidden="true" />
 					<span>{m.logo_randomize()}</span>
 				</Button>

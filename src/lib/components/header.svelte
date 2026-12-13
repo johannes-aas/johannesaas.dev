@@ -118,13 +118,13 @@
 				<span
 					class={[
 						'absolute top-1/2 left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]',
-						$mobileMenuOpen ? 'translate-y-0 rotate-45 scale-x-67' : '-translate-y-1'
+						$mobileMenuOpen ? 'translate-y-0 scale-x-67 rotate-45' : '-translate-y-1'
 					]}
 				></span>
 				<span
 					class={[
 						'absolute top-1/2 left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]',
-						$mobileMenuOpen ? 'translate-y-0 -rotate-45 scale-x-67' : 'translate-y-1'
+						$mobileMenuOpen ? 'translate-y-0 scale-x-67 -rotate-45' : 'translate-y-1'
 					]}
 				></span>
 			</span>
