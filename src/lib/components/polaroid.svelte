@@ -14,7 +14,9 @@
 	{...restProps}
 >
 	<TintedImage {src} {alt} class="aspect-square w-full rounded-none" />
-	<figcaption class="-rotate-1 pt-4 pb-2 text-center font-hand text-base text-neutral-800">
+	<figcaption
+		class="-rotate-1 pt-4 pb-2 text-center font-hand text-base text-neutral-800 [word-spacing:0.25em]"
+	>
 		{caption}
 	</figcaption>
 </figure>

@@ -16,7 +16,7 @@
 <section class="mx-auto max-w-4xl px-4 py-20">
 	<div class="mx-auto flex flex-col items-center gap-20 md:flex-row">
 		<div>
-			<h1 class="mb-6 text-6xl font-bold">{m.about_title()}</h1>
+			<h1 class="mb-8 text-6xl font-bold">{m.about_title()}</h1>
 			<div class="flex max-w-md flex-col gap-4 text-fg">
 				<p>{m.about_bio()}</p>
 				<p>
