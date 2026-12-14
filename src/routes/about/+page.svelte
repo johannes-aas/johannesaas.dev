@@ -1,5 +1,5 @@
 <script>
-	import TintedImage from '$lib/components/tinted-image.svelte'
+	import Polaroid from '$lib/components/polaroid.svelte'
 	import Seo from '$lib/components/seo.svelte'
 	import { m } from '$lib/paraglide/messages'
 
@@ -39,12 +39,11 @@
 				</p>
 			</div>
 		</div>
-		<div>
-			<TintedImage
-				src="/images/johannes.jpeg"
-				alt={m.about_photo_alt()}
-				class="size-80 border border-border"
-			/>
-		</div>
+		<Polaroid
+			src="/images/johannes.jpeg"
+			alt={m.about_photo_alt()}
+			caption={m.about_photo_caption()}
+			class="w-86 shrink-0"
+		/>
 	</div>
 </section>
