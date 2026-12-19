@@ -14,8 +14,10 @@
 	import { openPanelCount, mobileMenuOpen } from '$lib/stores/panelState'
 	import { finePointer, refreshNativeCursor } from '$lib/pointer.js'
 	import { initAnalytics } from '$lib/analytics.js'
+	import { logConsoleLogo } from '$lib/console-logo.js'
 
 	initAnalytics()
+	logConsoleLogo()
 
 	let { children } = $props()
 	let mainEl
