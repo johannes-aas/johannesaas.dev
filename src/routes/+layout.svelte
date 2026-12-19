@@ -3,8 +3,6 @@
 	import { page } from '$app/state'
 	import { locales, localizeHref } from '$lib/paraglide/runtime'
 	import '../app.css'
-	import { dev } from '$app/environment'
-	import { injectAnalytics } from '@vercel/analytics/sveltekit'
 	import { onNavigate, afterNavigate } from '$app/navigation'
 	import { fly } from 'svelte/transition'
 	import { cubicInOut } from 'svelte/easing'
@@ -15,8 +13,9 @@
 	import CustomCursor from '$lib/components/custom-cursor.svelte'
 	import { openPanelCount, mobileMenuOpen } from '$lib/stores/panelState'
 	import { finePointer, refreshNativeCursor } from '$lib/pointer.js'
+	import { initAnalytics } from '$lib/analytics.js'
 
-	injectAnalytics({ mode: dev ? 'development' : 'production' })
+	initAnalytics()
 
 	let { children } = $props()
 	let mainEl
