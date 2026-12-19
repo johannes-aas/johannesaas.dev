@@ -6,9 +6,9 @@
 	const DEFAULT_IMAGE = '/images/og-default.png'
 	const ogLocales = { no: 'nb_NO', en: 'en_US' }
 
-	let { title, description, image, type = 'website', published, schema } = $props()
+	let { title, tagline, description, image, type = 'website', published, schema } = $props()
 
-	const fullTitle = $derived(title ? `${title} · ${SITE_NAME}` : SITE_NAME)
+	const fullTitle = $derived([title, SITE_NAME, tagline].filter(Boolean).join(' · '))
 	const path = $derived(deLocalizeHref(page.url.pathname))
 	const alternates = $derived(
 		locales.map((locale) => ({ locale, href: localizedUrl(path, locale) }))
@@ -32,7 +32,7 @@
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:url" content={absoluteUrl(page.url.pathname)} />
-	<meta property="og:title" content={title ?? SITE_NAME} />
+	<meta property="og:title" content={title ?? fullTitle} />
 	<meta property="og:description" content={description} />
 	<meta property="og:locale" content={ogLocales[getLocale()]} />
 	<meta property="og:image" content={absoluteUrl(image ?? DEFAULT_IMAGE)} />
