@@ -7,7 +7,7 @@
 @layer base {
 	/* on <html> too: mobile browsers paint overscroll and the URL-bar strip from the root canvas */
 	html {
-		@apply min-h-full bg-body;
+		@apply min-h-full bg-body selection:bg-primary/90 selection:text-primary-fg;
 	}
 
 	body {
