@@ -24,5 +24,5 @@ JJ   AAAAAAAAAAAAAAAAAAAAAAAAAAAA
 `
 
 export function logConsoleLogo() {
-	if (browser) console.log(LOGO)
+	if (browser) console.log(`%c${LOGO}`, 'font-family: monospace')
 }
