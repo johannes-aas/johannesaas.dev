@@ -37,7 +37,12 @@
 
 	let displayPercent = $derived(dragging && dragPercent !== null ? dragPercent : pct(value))
 	let fill = $derived(fillFor(displayPercent))
-	let growsLeft = $derived(bipolar && displayPercent < pct(0))
+	// handle center: 0.5rem inside the fill's moving end, resting at zero when the fill is too short to hold it
+	let handleLeft = $derived(
+		bipolar
+			? `calc(${displayPercent}% - clamp(-0.5rem, ${displayPercent - pct(0)}%, 0.5rem))`
+			: `max(0.5rem, ${displayPercent}% - 0.5rem)`
+	)
 	let formatted = $derived(`${bipolar && value > 0 ? '+' : ''}${value.toFixed(decimals)}`)
 	let motion = $derived([
 		'ease-[cubic-bezier(0.34,1.56,0.64,1)]',
@@ -97,7 +102,7 @@
 	onpointercancel={endDrag}
 	class={[
 		// +1px: concentric with the rounded-sm fill inside the 1px border
-		'relative flex h-8 touch-none items-center justify-between overflow-hidden rounded-[calc(var(--radius-sm)+1px)] border border-border-subtle bg-inset px-3 font-medium transition-opacity duration-200 select-none',
+		'group relative flex h-8 touch-none items-center justify-between overflow-hidden rounded-[calc(var(--radius-sm)+1px)] border border-border-subtle bg-inset px-3 font-medium transition-opacity duration-200 select-none',
 		disabled && 'opacity-40'
 	]}
 >
@@ -107,11 +112,20 @@
 	<div
 		class={[
 			'absolute inset-y-0 bg-primary/80 transition-[left,width]',
-			growsLeft ? 'rounded-l-sm' : 'rounded-r-sm',
+			bipolar ? 'rounded-sm' : 'rounded-r-sm',
 			motion
 		]}
 		style:left="{fill.left}%"
 		style:width="{fill.width}%"
+	></div>
+	<div
+		class={[
+			'absolute inset-y-1 w-2 -translate-x-1/2 rounded-xs bg-primary-text transition-[left,opacity]',
+			motion,
+			dragging ? 'opacity-70' : 'opacity-0',
+			!disabled && 'group-hover:opacity-70'
+		]}
+		style:left={handleLeft}
 	></div>
 	<SliderPrimitive.Thumb
 		index={0}
