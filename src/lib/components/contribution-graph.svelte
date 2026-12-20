@@ -394,7 +394,10 @@
 							items={yearOptions}
 							disabled={!latest}
 						>
-							<SelectTrigger aria-label={m.contributions_year()} class="max-sm:hidden">
+							<SelectTrigger
+								aria-label={m.contributions_year()}
+								class="border border-border-subtle hover:border-border-strong data-[state=open]:border-border-strong max-sm:hidden"
+							>
 								<!-- as wide as the longest option, in any language, so picking one never resizes it -->
 								<span class="grid text-left">
 									{#each yearOptions as { value, label } (value)}
@@ -417,7 +420,7 @@
 							value={view}
 							onValueChange={setView}
 							disabled={!latest}
-							class="w-22"
+							class="w-22 rounded-[calc(var(--radius-sm)+1px)] border border-border-subtle"
 						>
 							<ToggleGroupItem value="2d">2D</ToggleGroupItem>
 							<ToggleGroupItem value="3d">3D</ToggleGroupItem>

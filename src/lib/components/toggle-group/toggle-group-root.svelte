@@ -72,11 +72,7 @@
 		// bits-ui deselects to "" on a repeat click; keep one option selected like a radio group
 		if (v) onValueChange(v)
 	}}
-	class={cn(
-		// +1px: concentric with the rounded-sm indicator inside the 1px border
-		'relative flex w-full overflow-hidden rounded-[calc(var(--radius-sm)+1px)] border border-border-subtle bg-inset',
-		className
-	)}
+	class={cn('relative flex w-full overflow-hidden rounded-sm bg-inset', className)}
 	{...restProps}
 >
 	{#if thumbVisible}
