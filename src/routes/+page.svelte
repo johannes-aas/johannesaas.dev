@@ -21,7 +21,9 @@
 
 <Seo tagline={role} description={m.meta_home_description()} schema={person} />
 
-<HeroSection />
+<div class="motion-safe:animate-hero-drift">
+	<HeroSection />
+</div>
 
 <GridLine />
 

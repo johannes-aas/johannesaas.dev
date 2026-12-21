@@ -96,3 +96,18 @@
 		}
 	}
 }
+
+/* the hero scrolls a quarter slower than the page, so the section below slides over it */
+@utility animate-hero-drift {
+	@supports (animation-timeline: scroll()) {
+		animation: hero-drift linear both;
+		animation-timeline: scroll();
+		animation-range: 0 1200px;
+	}
+}
+
+@keyframes hero-drift {
+	to {
+		translate: 0 300px;
+	}
+}

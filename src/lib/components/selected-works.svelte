@@ -4,10 +4,31 @@
 	import { localizeHref } from '$lib/paraglide/runtime'
 	import { m } from '$lib/paraglide/messages'
 	import { getSelectedWorks } from '$lib/projects.js'
-	import ProjectCard from '$lib/components/project-card.svelte'
+	import ProjectRow from '$lib/components/project-row.svelte'
 	import PageHeading from '$lib/components/page-heading.svelte'
 
 	const projects = getSelectedWorks()
+
+	let list
+	// the project in view, the others are dimmed. null until mounted, so nothing is dimmed without JS
+	let active = $state(null)
+
+	// a row counts as reached once its top passes the middle of the viewport; the last one reached is active
+	$effect(() => {
+		const rows = [...list.children]
+		const reached = rows.map(() => false)
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const { target, isIntersecting } of entries) {
+					reached[rows.indexOf(target)] = isIntersecting
+				}
+				active = Math.max(0, reached.lastIndexOf(true))
+			},
+			{ rootMargin: '99999px 0px -50% 0px' }
+		)
+		rows.forEach((row) => observer.observe(row))
+		return () => observer.disconnect()
+	})
 </script>
 
 {#snippet seeAll(className)}
@@ -32,10 +53,9 @@
 	{@render seeAll('hidden md:inline-flex')}
 </div>
 
-<!-- -mx-px so the outer card borders sit exactly on the layout's side lines -->
-<div class="-mx-px grid md:mb-32 md:grid-cols-2">
-	{#each projects as project (project.slug)}
-		<ProjectCard {...project} />
+<div bind:this={list} class="md:mb-32">
+	{#each projects as project, i (project.slug)}
+		<ProjectRow {...project} dimmed={active !== null && active !== i} />
 	{/each}
 </div>
 
