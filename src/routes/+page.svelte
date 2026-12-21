@@ -8,18 +8,28 @@
 	import { SITE_NAME, SITE_URL, absoluteUrl, socials } from '$lib/site.js'
 
 	const role = $derived(m.hero_role_top() + m.hero_role_bottom())
-	const person = $derived({
+	const schema = $derived({
 		'@context': 'https://schema.org',
-		'@type': 'Person',
-		name: SITE_NAME,
-		url: SITE_URL,
-		image: absoluteUrl('/images/johannes.jpeg'),
-		role,
-		sameAs: Object.values(socials)
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				name: SITE_NAME,
+				url: SITE_URL
+			},
+			{
+				'@type': 'Person',
+				name: SITE_NAME,
+				alternateName: 'Johannes Hansen Aas',
+				url: SITE_URL,
+				image: absoluteUrl('/images/johannes.jpeg'),
+				jobTitle: role,
+				sameAs: Object.values(socials)
+			}
+		]
 	})
 </script>
 
-<Seo tagline={role} description={m.meta_home_description()} schema={person} />
+<Seo tagline={role} description={m.meta_home_description()} {schema} />
 
 <div class="motion-safe:animate-hero-drift">
 	<HeroSection />

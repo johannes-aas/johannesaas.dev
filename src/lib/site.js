@@ -12,3 +12,7 @@ export const absoluteUrl = (path) => new URL(path, SITE_URL).href
 
 export const localizedUrl = (path, locale) =>
 	absoluteUrl(localizeHref(path, { locale }).replace(/(.)\/$/, '$1'))
+
+const noindexPaths = ['/design', '/blog']
+
+export const isNoindex = (path) => noindexPaths.some((p) => path === p || path.startsWith(`${p}/`))

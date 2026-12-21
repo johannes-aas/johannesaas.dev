@@ -1,7 +1,7 @@
 <script>
 	import { page } from '$app/state'
 	import { deLocalizeHref, getLocale, locales, baseLocale } from '$lib/paraglide/runtime'
-	import { SITE_NAME, absoluteUrl, localizedUrl } from '$lib/site.js'
+	import { SITE_NAME, absoluteUrl, isNoindex, localizedUrl } from '$lib/site.js'
 
 	const DEFAULT_IMAGE = '/images/og-default.png'
 	const ogLocales = { no: 'nb_NO', en: 'en_US' }
@@ -10,6 +10,7 @@
 
 	const fullTitle = $derived([title, SITE_NAME, tagline].filter(Boolean).join(' · '))
 	const path = $derived(deLocalizeHref(page.url.pathname))
+	const noindex = $derived(isNoindex(path))
 	const alternates = $derived(
 		locales.map((locale) => ({ locale, href: localizedUrl(path, locale) }))
 	)
@@ -23,11 +24,15 @@
 <svelte:head>
 	<title>{fullTitle}</title>
 	<meta name="description" content={description} />
-	<link rel="canonical" href={absoluteUrl(page.url.pathname)} />
-	{#each alternates as { locale, href } (locale)}
-		<link rel="alternate" hreflang={locale} {href} />
-	{/each}
-	<link rel="alternate" hreflang="x-default" href={localizedUrl(path, baseLocale)} />
+	{#if noindex}
+		<meta name="robots" content="noindex" />
+	{:else}
+		<link rel="canonical" href={absoluteUrl(page.url.pathname)} />
+		{#each alternates as { locale, href } (locale)}
+			<link rel="alternate" hreflang={locale} {href} />
+		{/each}
+		<link rel="alternate" hreflang="x-default" href={localizedUrl(path, baseLocale)} />
+	{/if}
 
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={SITE_NAME} />
