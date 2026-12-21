@@ -9,10 +9,9 @@
 
 	let { title, caseStudyUrl, liveUrl, demoUrl, githubUrl, class: className } = $props()
 
-	// on cursor devices the case study link, or else the live site link, covers the nearest `group relative` parent
 	const links = $derived(
 		[
-			{ href: liveUrl, label: m.project_visit(), stretched: !caseStudyUrl },
+			{ href: liveUrl, label: m.project_visit() },
 			{ href: demoUrl, label: m.project_demo() },
 			{ href: githubUrl, label: m.project_github() }
 		].filter((link) => link.href)
@@ -20,14 +19,11 @@
 </script>
 
 <div class={cn('flex flex-wrap items-center gap-4', className)}>
-	{#each links as { href, label, stretched } (href)}
+	{#each links as { href, label } (href)}
 		<a
 			{href}
 			target="_blank"
-			class={[
-				'group/link inline-flex items-center gap-1 font-medium text-fg hover:text-fg-strong',
-				stretched ? 'fine-pointer:after:absolute fine-pointer:after:inset-0' : 'relative z-10'
-			]}
+			class="group/link inline-flex items-center gap-1 font-medium text-fg hover:text-fg-strong"
 		>
 			{label}
 			<ArrowUpRight
@@ -36,17 +32,15 @@
 		</a>
 	{/each}
 	{#if caseStudyUrl}
-		<!-- on cursor devices this is a plain link; after:inset-0 stretches it over the image and content, below the external links -->
-		<!-- active:scale-none: any scale makes the link the containing block, shrinking the overlay mid-click -->
+		<!-- a button on touch, a plain link on cursor devices -->
 		<Button
 			variant="primary"
 			href={resolve(localizeHref(caseStudyUrl))}
-			data-cursor="read"
 			aria-label="{m.project_read_more()}: {title}"
-			class="ml-auto fine-pointer:bg-transparent fine-pointer:p-0 fine-pointer:text-base fine-pointer:text-fg fine-pointer:after:absolute fine-pointer:after:inset-0 fine-pointer:hover:text-fg-strong fine-pointer:active:scale-none"
+			class="group/more ml-auto fine-pointer:bg-transparent fine-pointer:p-0 fine-pointer:text-base fine-pointer:text-fg fine-pointer:hover:text-fg-strong fine-pointer:active:scale-none"
 		>
 			{m.project_read_more()}
-			<ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
+			<ArrowRight class="size-4 transition-transform group-hover/more:translate-x-0.5" />
 		</Button>
 	{/if}
 </div>
