@@ -16,16 +16,16 @@
 	} = $props()
 
 	const fade = $derived([
-		'transition-opacity duration-500 ease-out group-focus-within:opacity-100 motion-reduce:transition-none fine-pointer:group-hover:opacity-100',
+		'transition-opacity duration-500 ease-out group-focus-within:opacity-100 motion-reduce:transition-none',
 		dimmed && 'opacity-25'
 	])
 </script>
 
 <article
-	class="group grid gap-6 border-b border-border-subtle px-6 pt-6 pb-10 sm:px-10 sm:pt-10 md:grid-cols-2 md:gap-10 lg:grid-cols-12"
+	class="group grid gap-6 border-b border-border-subtle px-6 pt-6 pb-10 sm:px-10 sm:pt-10 md:grid-cols-2 md:gap-10 md:py-14 lg:grid-cols-12"
 >
-	<div class={['flex flex-col lg:col-span-5', fade]}>
-		<h3 class="mb-3 text-3xl font-semibold text-fg-strong md:-mt-1 md:text-4xl">{title}</h3>
+	<div class={['flex flex-col md:py-2 lg:col-span-5', fade]}>
+		<h3 class="mb-3 text-3xl font-semibold text-fg-strong md:text-4xl">{title}</h3>
 		<p class="mb-8 max-w-sm text-fg-muted">{description}</p>
 
 		<ProjectLinks {title} {caseStudyUrl} {liveUrl} {demoUrl} {githubUrl} class="mt-auto" />
